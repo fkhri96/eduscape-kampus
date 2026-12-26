@@ -2,11 +2,20 @@
 
 @section('title', 'Manajemen Pengguna')
 
+{{-- Notifikasi ditampilkan sendiri di bawah judul halaman --}}
+@section('flash')
+@endsection
+
+{{-- Ikon di halaman ini memakai Font Awesome --}}
+@push('styles')
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" rel="stylesheet">
+@endpush
+
 @section('content')
 
 <style>
     .users-page {
-        --primary: #5145e5;
+        --primary: var(--color-primary);
         --dark: #1e293b;
         --muted: #64748b;
         --border: #edf0f5;
@@ -58,21 +67,21 @@
     .users-page .btn-dashboard:hover {
         background: #f8fafc;
         color: var(--primary);
-        border-color: #c7d2fe;
+        border-color: var(--color-primary);
         transform: translateY(-1px);
     }
 
     .users-page .btn-add-user {
-        background: linear-gradient(135deg, #635bfa, #4938ca);
+        background: var(--color-primary);
         color: #fff;
         border: 1px solid transparent;
-        box-shadow: 0 5px 14px #5145e52b;
+        box-shadow: 0 5px 14px transparent;
     }
 
     .users-page .btn-add-user:hover {
         color: #fff;
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px #5145e538;
+        box-shadow: 0 8px 20px transparent;
     }
 
     /* Kartu statistik */
@@ -118,7 +127,7 @@
     }
 
     .users-page .stat-note {
-        color: #94a3b8;
+        color: #64748b;
         font-size: 11px;
         margin-top: 5px;
     }
@@ -192,7 +201,7 @@
     }
 
     .users-page .users-table tbody tr:hover {
-        background: #fafaff;
+        background: var(--color-bg-subtle);
     }
 
     .users-page .user-profile {
@@ -208,8 +217,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #eeedff;
-        color: #5145e5;
+        background: var(--color-bg-tint);
+        color: var(--color-primary);
         border-radius: 12px;
         font-weight: 800;
         font-size: 14px;
@@ -222,7 +231,7 @@
     }
 
     .users-page .user-id {
-        color: #94a3b8;
+        color: #64748b;
         font-size: 10px;
     }
 
@@ -241,18 +250,18 @@
     }
 
     .users-page .role-admin {
-        background: #f3e8ff;
-        color: #7e22ce;
+        background: #FBF1DC;
+        color: #7A5410;
     }
 
     .users-page .role-dosen {
-        background: #dcfce7;
-        color: #047857;
+        background: var(--color-bg-tint);
+        color: var(--color-primary);
     }
 
     .users-page .role-mahasiswa {
-        background: #e0f2fe;
-        color: #0369a1;
+        background: #EEF1F0;
+        color: var(--color-text-heading);
     }
 
     .users-page .role-other {
@@ -324,12 +333,12 @@
     .users-page .empty-state {
         padding: 48px 20px;
         text-align: center;
-        color: #94a3b8;
+        color: #64748b;
     }
 
     .users-page .empty-state i {
         font-size: 36px;
-        color: #a5b4fc;
+        color: var(--color-primary);
         margin-bottom: 15px;
     }
 
@@ -370,15 +379,15 @@
 
     {{-- Notifikasi sukses / error --}}
     @if (session('success'))
-        <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm mb-4">
-            <i class="fas fa-check-circle me-2"></i> {{ session('success') }}
+        <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm mb-4" data-pesan="success" data-toast>
+            <i class="fas fa-check-circle me-2"></i> <span data-teks>{{ session('success') }}</span>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
 
     @if (session('error'))
-        <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm mb-4">
-            <i class="fas fa-exclamation-circle me-2"></i> {{ session('error') }}
+        <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm mb-4" data-pesan="error">
+            <i class="fas fa-exclamation-circle me-2"></i> <span data-teks>{{ session('error') }}</span>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
@@ -386,7 +395,7 @@
     {{-- Statistik --}}
     <div class="row g-3 mb-4">
         <div class="col-6 col-xl-3">
-            <div class="stat-card" style="--soft:#eeedff;--accent:#5145e5">
+            <div class="stat-card" style="--soft:var(--color-bg-tint);--accent:var(--color-primary)">
                 <div class="stat-icon"><i class="fas fa-users"></i></div>
                 <div class="stat-label">Total Pengguna</div>
                 <div class="stat-number">{{ $users->total() }}</div>
@@ -394,7 +403,7 @@
             </div>
         </div>
         <div class="col-6 col-xl-3">
-            <div class="stat-card" style="--soft:#f3e8ff;--accent:#9333ea">
+            <div class="stat-card" style="--soft:var(--color-bg-tint);--accent:var(--color-primary)">
                 <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
                 <div class="stat-label">Administrator</div>
                 <div class="stat-number">{{ \App\Models\User::where('role', 'admin')->count() }}</div>
@@ -402,7 +411,7 @@
             </div>
         </div>
         <div class="col-6 col-xl-3">
-            <div class="stat-card" style="--soft:#dcfce7;--accent:#059669">
+            <div class="stat-card" style="--soft:var(--color-bg-tint);--accent:var(--color-primary)">
                 <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
                 <div class="stat-label">Dosen</div>
                 <div class="stat-number">{{ \App\Models\User::where('role', 'dosen')->count() }}</div>
@@ -410,7 +419,7 @@
             </div>
         </div>
         <div class="col-6 col-xl-3">
-            <div class="stat-card" style="--soft:#e0f2fe;--accent:#0284c7">
+            <div class="stat-card" style="--soft:var(--color-bg-tint);--accent:var(--color-primary)">
                 <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
                 <div class="stat-label">Mahasiswa</div>
                 <div class="stat-number">{{ \App\Models\User::where('role', 'mahasiswa')->count() }}</div>
@@ -423,13 +432,13 @@
     <div class="users-card">
         <div class="card-heading">
             <h5>
-                <i class="fas fa-users me-2" style="color:#5145e5"></i> Daftar Pengguna
+                <i class="fas fa-users me-2" style="color:var(--color-primary)"></i> Daftar Pengguna
             </h5>
             <p>Data akun yang terdaftar dalam sistem EduSpace Campus.</p>
         </div>
 
         {{-- Form Pencarian & Filter --}}
-        <div class="Filter-toolbar">
+        <div class="filter-toolbar">
             <form action="{{ route('admin.users.index') }}" method="GET" class="row g-2 align-items-center">
                 <div class="col-md-7">
                     <div class="input-group">
@@ -512,7 +521,8 @@
                                     </a>
 
                                     @if ($user->id !== auth()->id())
-                                        <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')">
+                                        <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" class="d-inline"
+                                              data-konfirmasi="Akun {{ $user->name }} akan dihapus permanen." data-judul="Hapus pengguna ini?" data-tombol="Ya, hapus" data-bahaya>
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn-delete">

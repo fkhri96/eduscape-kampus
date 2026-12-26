@@ -3,16 +3,15 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\FacultyController;
+use App\Http\Controllers\Admin\StudyProgramController;
 
 // ========================================
 // HALAMAN UTAMA
 // ========================================
-Route::get('/', function () {
-    return redirect()->route(
-        auth()->check() ? 'dashboard' : 'login'
-    );
-});
+Route::get('/', [HomeController::class, 'index'])->name('beranda');
 
 // ========================================
 // LOGIN
@@ -41,34 +40,49 @@ Route::middleware('auth')->group(function () {
 });
 
 // ========================================
-// MENU ADMIN
+// MENU ADMIN (Grup Terpusat)
 // ========================================
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
 
-        // Menampilkan daftar pengguna
+        // Dashboard Admin
+        Route::get('/dashboard', [DashboardController::class, 'index'])
+            ->name('dashboard');
+
+        // ---------------------------------
+        // Manajemen Pengguna (Users)
+        // ---------------------------------
         Route::get('/users', [UserController::class, 'index'])
             ->name('users.index');
 
-        // Form tambah pengguna
         Route::get('/users/create', [UserController::class, 'create'])
             ->name('users.create');
 
-        // Menyimpan pengguna baru
         Route::post('/users', [UserController::class, 'store'])
             ->name('users.store');
 
-Route::get('/users/{user}/edit', [UserController::class, 'edit'])
-    ->name('users.edit');
+        Route::get('/users/{user}/edit', [UserController::class, 'edit'])
+            ->name('users.edit');
 
-Route::put('/users/{user}', [UserController::class, 'update'])
-    ->name('users.update');
+        Route::put('/users/{user}', [UserController::class, 'update'])
+            ->name('users.update');
 
-        // Menghapus pengguna
         Route::delete('/users/{user}', [UserController::class, 'destroy'])
             ->name('users.destroy');
+
+        // ---------------------------------
+        // Manajemen Fakultas (Faculties)
+        // ---------------------------------
+        Route::resource('faculties', FacultyController::class);
+
+        // ---------------------------------
+        // Manajemen Program Studi (Study Programs)
+        // ---------------------------------
+        // Daftar prodi tampil di halaman detail fakultas, jadi index dan show tidak dipakai.
+        Route::resource('study-programs', StudyProgramController::class)
+            ->except(['index', 'show']);
 
     });
 
@@ -79,9 +93,7 @@ Route::middleware(['auth', 'role:dosen'])
     ->prefix('dosen')
     ->name('dosen.')
     ->group(function () {
-
         // Route dosen ditambahkan nanti.
-
     });
 
 // ========================================
@@ -91,7 +103,5 @@ Route::middleware(['auth', 'role:mahasiswa'])
     ->prefix('mahasiswa')
     ->name('mahasiswa.')
     ->group(function () {
-
         // Route mahasiswa ditambahkan nanti.
-
     });

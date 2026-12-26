@@ -6,61 +6,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'EduSpace Campus')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #f5f7fc;
-            color: #172554;
-        }
-        .brand {
-            font-size: 23px;
-            font-weight: 800;
-            color: #3157d5;
-        }
-        .brand span { color: #172554; }
-        .btn-primary {
-            background: #3157d5;
-            border-color: #3157d5;
-            border-radius: 10px;
-            padding: 12px 20px;
-        }
-        .btn-primary:hover {
-            background: #2445b5;
-        }
-        .form-control {
-            padding: 12px;
-            border-radius: 10px;
-        }
-        .card {
-            border: 0;
-            border-radius: 18px;
-            box-shadow: 0 8px 35px rgba(30, 50, 100, .07);
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    {{-- ?v= berubah saat file diedit, supaya browser tidak memakai CSS lama --}}
+    <link href="{{ asset('css/eduspace.css') }}?v={{ filemtime(public_path('css/eduspace.css')) }}" rel="stylesheet">
+    @stack('styles')
 </head>
 <body>
+    {{-- Sapaan sesudah login, dimunculkan sebagai pop-up oleh js/notifikasi.js --}}
+    @if (session('sapaan'))
+        <p class="visually-hidden" data-pesan="success" data-judul="{{ session('sapaan') }}">Kamu berhasil masuk.</p>
+    @endif
+
+    {{-- Halaman yang menampilkan notifikasi sendiri mengosongkan section ini --}}
+    @section('flash')
+        @if (session('success') || session('error'))
+            <div class="container pt-3">
+                @if (session('success'))
+                    <div class="alert alert-success alert-dismissible fade show mb-0"
+                         role="alert" data-pesan="success" data-toast>
+                        <strong>Berhasil!</strong> <span data-teks>{{ session('success') }}</span>
+                        <button type="button" class="btn-close" aria-label="Tutup"
+                                data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="alert alert-danger alert-dismissible fade show mb-0"
+                         role="alert" data-pesan="error">
+                        <strong>Gagal!</strong> <span data-teks>{{ session('error') }}</span>
+                        <button type="button" class="btn-close" aria-label="Tutup"
+                                data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+            </div>
+        @endif
+    @show
+
     @yield('content')
-    
-<div class="container mt-3">
-    @if (session('success'))
-        <div class="alert alert-success alert-dismissible fade show"
-             role="alert">
-            <strong>Berhasil!</strong> {{ session('success') }}
-            <button type="button" class="btn-close"
-                    data-bs-dismiss="alert"></button>
-        </div>
-    @endif
 
-    @if (session('error'))
-        <div class="alert alert-danger alert-dismissible fade show"
-             role="alert">
-            <strong>Gagal!</strong> {{ session('error') }}
-            <button type="button" class="btn-close"
-                    data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-</div>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.33/dist/sweetalert2.all.min.js"
+            integrity="sha384-AOJkkYnsWNpk0KbT9fx7kZxSPIuq7vsWPjqikecI+hpQPddrgnULLUKliaGjpHEE" crossorigin="anonymous" defer></script>
+    <script src="{{ asset('js/notifikasi.js') }}?v={{ filemtime(public_path('js/notifikasi.js')) }}" defer></script>
+    @stack('scripts')
 </body>
 </html>
