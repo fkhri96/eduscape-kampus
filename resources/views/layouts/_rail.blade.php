@@ -1,4 +1,4 @@
-{{-- Sidebar yang bisa dibuka dan diciutkan jadi ikon saja. Di HP jadi menu geser. Isinya hanya halaman yang sudah jadi. --}}
+{{-- Sidebar ikon yang terbuka saat didekati kursor. Di HP jadi menu geser. Isinya hanya halaman yang sudah jadi. --}}
 @php
     // [nama, ikon, rute tujuan, pola rute yang membuat menu ini aktif]
     $menu = [
@@ -20,17 +20,6 @@
     ];
 @endphp
 
-{{-- Dijalankan sebelum sidebar digambar, supaya lebarnya tidak berubah tiba-tiba saat pindah halaman --}}
-<script>
-    (() => {
-        let pilihan = null;
-        try { pilihan = localStorage.getItem('sidebar'); } catch {}
-        // Belum pernah memilih: terbuka di layar lebar, ciut di layar yang lebih sempit
-        const buka = pilihan ? pilihan === 'buka' : matchMedia('(min-width: 1200px)').matches;
-        document.documentElement.classList.toggle('sidebar-buka', buka);
-    })();
-</script>
-
 <div class="dasbor-atas gelap d-md-none">
     <a href="{{ route('dashboard') }}" class="brand brand-terang">EduSpace Campus</a>
     <button class="btn btn-garis btn-baris" type="button" data-bs-toggle="offcanvas" data-bs-target="#rail"
@@ -48,9 +37,9 @@
                     data-bs-target="#rail" aria-label="Tutup menu"></button>
         </div>
 
-        <button type="button" class="rail-tombol" id="tombol-sidebar" aria-controls="menu-sidebar" hidden>
-            <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
-            <span class="rail-nama"></span>
+        {{-- Hanya tampil di tablet, karena layar sentuh tidak punya kursor --}}
+        <button type="button" class="rail-tombol" id="tombol-sidebar" aria-label="Nama menu" aria-expanded="false" aria-controls="menu-sidebar">
+            <i class="bi bi-chevron-double-right" aria-hidden="true"></i>
         </button>
 
         <nav aria-label="Halaman" id="menu-sidebar">
@@ -78,30 +67,8 @@
 </aside>
 
 <script>
-    (() => {
-        const rail = document.getElementById('rail');
-        const tombol = document.getElementById('tombol-sidebar');
-        const akar = document.documentElement;
-        const perbarui = () => {
-            const buka = akar.classList.contains('sidebar-buka');
-            tombol.setAttribute('aria-expanded', buka);
-            // Saat ciut tombolnya hanya panah, jadi namanya diberikan lewat aria-label
-            tombol.setAttribute('aria-label', buka ? 'Ciutkan menu' : 'Buka menu');
-            tombol.querySelector('.rail-nama').textContent = buka ? 'Ciutkan menu' : '';
-        };
-
-        tombol.hidden = false;
-        tombol.addEventListener('click', () => {
-            const buka = akar.classList.toggle('sidebar-buka');
-            try { localStorage.setItem('sidebar', buka ? 'buka' : 'ciut'); } catch {}
-            // Mouse masih di atas sidebar saat diciutkan. Tanpa ini sidebar langsung terbuka lagi.
-            rail.classList.toggle('rail-tahan', !buka);
-            perbarui();
-        });
-        rail.addEventListener('mouseleave', () => rail.classList.remove('rail-tahan'));
-        rail.addEventListener('focusout', (event) => {
-            if (!rail.contains(event.relatedTarget)) rail.classList.remove('rail-tahan');
-        });
-        perbarui();
-    })();
+    document.getElementById('tombol-sidebar').addEventListener('click', (event) => {
+        const buka = document.getElementById('rail').classList.toggle('rail-buka');
+        event.currentTarget.setAttribute('aria-expanded', buka);
+    });
 </script>

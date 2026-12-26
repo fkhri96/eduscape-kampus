@@ -434,7 +434,7 @@ h1, h2, h3, .h1, .h2, .h3, .serif { font-family: var(--font-judul); }
 .dasbor-atas { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--color-primary); }
 .dasbor-isi { flex: 1; min-width: 0; }
 
-/* Sidebar: bisa terbuka penuh atau ciut jadi ikon (kelas .sidebar-buka di <html>). Di HP jadi menu geser. */
+/* Sidebar: hanya ikon, lalu terbuka di atas halaman saat didekati kursor. Di HP jadi menu geser. */
 .rail { --bs-offcanvas-width: 280px; --bs-offcanvas-bg: var(--color-primary); background: var(--color-primary) !important; color: #fff; }
 .rail-isi { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 16px; }
 .rail-atas { display: flex; align-items: center; justify-content: space-between; }
@@ -448,7 +448,7 @@ h1, h2, h3, .h1, .h2, .h3, .serif { font-family: var(--font-judul); }
 .rail .bi { flex: none; font-size: 1.25rem; line-height: 1; }
 .rail li a:hover, .rail form button:hover, .rail-tombol:hover { background: var(--color-primary-light); }
 .rail li a[aria-current] { background: var(--color-accent); color: var(--color-text-heading); font-weight: 600; }
-.rail nav { margin-top: 12px; }
+.rail nav { margin-top: 24px; }
 .rail form { margin-top: auto; padding-top: 24px; }
 /* Bentuknya mengikuti lengkung bangunan di halaman login */
 .rail-inisial { display: grid; place-items: center; width: 44px; height: 48px; padding-top: 4px; border: 2px solid var(--color-accent); border-radius: 22px 22px 6px 6px; font-family: var(--font-judul); font-size: 1.125rem; font-weight: 700; }
@@ -478,28 +478,26 @@ h1, h2, h3, .h1, .h2, .h3, .serif { font-family: var(--font-judul); }
 .akses a:hover { background: var(--color-bg-tint); }
 
 @media (min-width: 768px) {
-    .rail { position: sticky; top: 0; z-index: 5; flex: 0 0 80px; height: 100vh; transition: flex-basis .22s cubic-bezier(.2, .7, .2, 1); }
+    .rail { position: sticky; top: 0; z-index: 5; flex: 0 0 80px; height: 100vh; }
     .rail-isi { position: absolute; inset: 0 auto 0 0; width: 80px; overflow: hidden auto; background: var(--color-primary); transition: width .22s cubic-bezier(.2, .7, .2, 1); }
-    .rail-tombol:not([hidden]) { display: flex; margin-top: 16px; color: var(--color-text-on-dark-muted); }
-    .rail-tombol .bi { transform: rotate(180deg); transition: transform .22s; }
     /* Dibuat transparan, bukan dihapus, supaya tetap terbaca oleh pembaca layar */
     .rail-nama { opacity: 0; transition: opacity .15s; }
-
     .dasbor-isi { padding: 0 20px; }
 
-    .sidebar-buka .rail { flex-basis: 248px; }
-    .sidebar-buka .rail-isi { width: 248px; }
-    .sidebar-buka .rail-tombol .bi { transform: none; }
-    .sidebar-buka .rail-nama { opacity: 1; }
-
-    /* Saat ciut, sidebar terbuka di atas halaman ketika difokus lewat keyboard atau disorot mouse */
-    :root:not(.sidebar-buka) .rail:not(.rail-tahan):has(:focus-visible) .rail-isi { width: 248px; box-shadow: 6px 0 24px rgba(12, 46, 32, .22); }
-    :root:not(.sidebar-buka) .rail:not(.rail-tahan):has(:focus-visible) .rail-nama { opacity: 1; }
+    /* Terbuka lewat keyboard atau tombol panah di tablet */
+    .rail:has(:focus-visible) .rail-isi, .rail-buka .rail-isi { width: 248px; box-shadow: 6px 0 24px rgba(12, 46, 32, .22); }
+    .rail:has(:focus-visible) .rail-nama, .rail-buka .rail-nama { opacity: 1; }
 }
 @media (min-width: 768px) and (hover: hover) {
-    /* Jeda sebentar supaya tidak terbuka hanya karena mouse lewat */
-    :root:not(.sidebar-buka) .rail:not(.rail-tahan):hover .rail-isi { width: 248px; box-shadow: 6px 0 24px rgba(12, 46, 32, .22); transition-delay: .12s; }
-    :root:not(.sidebar-buka) .rail:not(.rail-tahan):hover .rail-nama { opacity: 1; transition-delay: .12s; }
+    /* Jeda sebentar supaya tidak terbuka hanya karena kursor lewat */
+    .rail:hover .rail-isi { width: 248px; box-shadow: 6px 0 24px rgba(12, 46, 32, .22); transition-delay: .12s; }
+    .rail:hover .rail-nama { opacity: 1; transition-delay: .12s; }
+}
+@media (min-width: 768px) and (hover: none) {
+    .rail-tombol { display: flex; margin-top: 16px; }
+    .rail-tombol .bi { transition: transform .22s; }
+    .rail-buka .rail-tombol .bi { transform: rotate(180deg); }
+    .rail nav { margin-top: 12px; }
 }
 @media (max-width: 991.98px) {
     .topbar ul { display: none; }
