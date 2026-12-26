@@ -423,3 +423,5 @@ img.avatar { object-fit: cover; }
 @media (max-width: 575.98px) {
     .tabel-susun .baris-prodi th, .tab-prodi { padding: 12px 18px; }
 }
+.panel-daftar .baris-prodi { justify-content: space-between; border-radius: 12px; background: var(--color-bg-tint); font-size: .875rem; color: var(--color-text-body); }
+.panel-daftar .baris-prodi h3 { margin: 0; font-size: .9375rem; font-weight: 700; color: var(--color-primary); }

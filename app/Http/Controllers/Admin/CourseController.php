@@ -65,7 +65,7 @@ class CourseController extends Controller
     // Menampilkan detail mata kuliah dan pesertanya
     public function show(Course $course)
     {
-        $course->load(['studyProgram.faculty', 'lecturer', 'schedules', 'students' => fn ($query) => $query->orderBy('name')]);
+        $course->load(['studyProgram.faculty', 'lecturer', 'schedules', 'students' => fn ($query) => $query->orderByProgram()]);
 
         // Mahasiswa dari prodi yang sama tampil lebih dulu
         $available = User::with('studyProgram')->where('role', 'mahasiswa')
@@ -75,7 +75,7 @@ class CourseController extends Controller
             ->orderBy('study_program_id')
             ->orderBy('name')
             ->get()
-            ->groupBy(fn (User $student) => $student->studyProgram ? $student->studyProgram->degree . ' ' . $student->studyProgram->name : 'Belum ada prodi');
+            ->groupBy('program_label');
 
         return view('admin.courses.show', compact('course', 'available'));
     }

@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Support\ProfilePhoto;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -49,6 +51,21 @@ class User extends Authenticatable
     public function studyProgram(): BelongsTo
     {
         return $this->belongsTo(StudyProgram::class);
+    }
+
+    protected function programLabel(): Attribute
+    {
+        return Attribute::get(fn () => $this->studyProgram ? "{$this->studyProgram->degree} {$this->studyProgram->name}" : 'Belum ada prodi');
+    }
+
+    // Mahasiswa satu prodi berurutan, yang belum punya prodi di akhir
+    public function scopeOrderByProgram(Builder $query): void
+    {
+        $query->with('studyProgram')
+            ->orderByRaw('users.study_program_id is null')
+            ->orderBy(StudyProgram::select('name')->whereColumn('study_programs.id', 'users.study_program_id'))
+            ->orderBy('users.study_program_id')
+            ->orderBy('users.name');
     }
 
     // Mata kuliah yang diampu (dosen)

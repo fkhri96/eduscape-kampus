@@ -23,7 +23,7 @@ class CourseController extends Controller
     // Daftar peserta, hanya untuk dosen pengampunya (diperiksa di rute)
     public function participants(Course $course)
     {
-        $course->load(['studyProgram', 'students' => fn ($query) => $query->orderBy('name')])->loadCount('materials');
+        $course->load(['studyProgram', 'students' => fn ($query) => $query->orderByProgram()])->loadCount('materials');
 
         return view('courses.participants', compact('course'));
     }

@@ -1,6 +1,6 @@
 {{-- Ringkasan mata kuliah, dipakai halaman admin, dosen, dan mahasiswa --}}
 <dl class="info-matkul">
-    <div><dt>Program studi</dt><dd>{{ $course->studyProgram->degree }} {{ $course->studyProgram->name }}</dd></div>
+    <div><dt>Program studi</dt><dd>{{ $course->program_label }}</dd></div>
     @isset($tampilDosen)
         <div><dt>Dosen pengampu</dt><dd>{{ $course->lecturer?->name ?? 'Belum ditentukan' }}</dd></div>
     @endisset

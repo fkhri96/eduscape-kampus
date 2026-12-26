@@ -22,7 +22,7 @@
                         <i class="ubin bi bi-clipboard-check" aria-hidden="true"></i>
                         <div>
                             <h2><a href="{{ route('dosen.courses.grades.edit', $course) }}" class="stretched-link">{{ $course->name }}</a></h2>
-                            <p>{{ $course->code }}, {{ $course->studyProgram->degree }} {{ $course->studyProgram->name }}</p>
+                            <p>{{ $course->code }}, {{ $course->program_label }}</p>
                         </div>
                     </div>
                     <div class="kartu-kaki">{{ $peserta ? "{$selesai} dari {$peserta} mahasiswa sudah lengkap" : 'Belum ada peserta' }}</div>

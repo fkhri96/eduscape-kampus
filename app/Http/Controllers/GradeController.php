@@ -25,7 +25,7 @@ class GradeController extends Controller
     // Tabel nilai satu mata kuliah, hanya untuk pengampunya (diperiksa di rute)
     public function edit(Course $course)
     {
-        $course->load(['students' => fn ($query) => $query->orderBy('name')])->loadCount('materials');
+        $course->load(['students' => fn ($query) => $query->orderByProgram()])->loadCount('materials');
 
         return view('grades.edit', compact('course'));
     }

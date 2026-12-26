@@ -18,7 +18,10 @@ class ScheduleController extends Controller
 
         $schedules = CourseSchedule::with(['course.studyProgram', 'course.lecturer'])
             ->when($user->role === 'dosen', fn ($query) => $query->whereRelation('course', 'lecturer_id', $user->id))
-            ->when($user->role === 'mahasiswa', fn ($query) => $query->whereIn('course_id', $user->enrolledCourses()->select('courses.id')))
+            ->when($user->role === 'mahasiswa', fn ($query) => $query
+                ->whereIn('course_id', $user->enrolledCourses()->select('courses.id'))
+                // Mata kuliah wajib diikuti semua prodi, tapi jam yang tercatat hanya untuk kelas prodi pemiliknya
+                ->when($user->study_program_id, fn ($query) => $query->whereRelation('course', 'study_program_id', $user->study_program_id)))
             ->when($semester, fn ($query) => $query->whereRelation('course', 'semester', $semester))
             ->orderBy('day')->orderBy('starts_at')->orderBy('class_group')->orderBy('id')
             ->get();

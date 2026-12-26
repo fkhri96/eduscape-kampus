@@ -18,7 +18,7 @@
                         <i class="ubin bi bi-pencil-square" aria-hidden="true"></i>
                         <div>
                             <h2><a href="{{ route('dosen.courses.work.index', $course) }}" class="stretched-link">{{ $course->name }}</a></h2>
-                            <p>{{ $course->code }}, {{ $course->studyProgram->degree }} {{ $course->studyProgram->name }}</p>
+                            <p>{{ $course->code }}, {{ $course->program_label }}</p>
                         </div>
                     </div>
                     <div class="kartu-kaki">{{ $course->assignments_count }} tugas, {{ $course->quizzes_count }} kuis</div>

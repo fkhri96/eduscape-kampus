@@ -55,6 +55,7 @@
                 </thead>
                 <tbody>
                     @foreach ($course->students as $student)
+                        @include('courses._judul-prodi', ['daftar' => $course->students, 'kolom' => 6])
                         @php $total = $student->pivot->total($course); @endphp
                         <tr>
                             <td>
@@ -104,7 +105,7 @@
             document.getElementById('jumlah-bobot').textContent = `${jumlah}%`;
             bobot[0].setCustomValidity(jumlah === 100 ? '' : `Jumlah bobot harus 100%, sekarang ${jumlah}%.`);
 
-            form.querySelectorAll('tbody tr').forEach((baris) => {
+            form.querySelectorAll('tbody tr:not(.baris-prodi)').forEach((baris) => {
                 let total = 0;
                 const lengkap = bobot.every((isian) => {
                     const nilai = baris.querySelector(`[data-nilai="${isian.dataset.bobot}"]`).value;

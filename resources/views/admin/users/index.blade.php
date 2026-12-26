@@ -69,7 +69,7 @@
                     @foreach ($users as $user)
                         {{-- Judul prodi di atas mahasiswa pertamanya --}}
                         @if ($programTotals->isNotEmpty() && ($loop->first || $users[$loop->index - 1]->study_program_id !== $user->study_program_id))
-                            <tr class="baris-prodi"><th colspan="4" scope="colgroup">{{ $user->studyProgram ? $user->studyProgram->degree . ' ' . $user->studyProgram->name : 'Belum ada prodi' }}</th></tr>
+                            <tr class="baris-prodi"><th colspan="4" scope="colgroup">{{ $user->program_label }}</th></tr>
                         @endif
                         <tr>
                             <td>

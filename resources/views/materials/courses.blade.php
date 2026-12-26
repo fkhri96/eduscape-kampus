@@ -18,7 +18,7 @@
                         <i class="ubin bi bi-folder2-open" aria-hidden="true"></i>
                         <div>
                             <h2><a href="{{ route('dosen.courses.materials.index', $course) }}" class="stretched-link">{{ $course->name }}</a></h2>
-                            <p>{{ $course->code }}, {{ $course->studyProgram->degree }} {{ $course->studyProgram->name }}</p>
+                            <p>{{ $course->code }}, {{ $course->program_label }}</p>
                             @if ($course->materials_max_created_at)
                                 <p>Terakhir ditambah {{ \Illuminate\Support\Carbon::parse($course->materials_max_created_at)->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j M Y') }}</p>
                             @endif

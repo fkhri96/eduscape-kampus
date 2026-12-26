@@ -18,7 +18,7 @@
                         <i class="ubin bi bi-journal-text" aria-hidden="true"></i>
                         <div>
                             <h2><a href="{{ route('mahasiswa.courses.show', $course) }}" class="stretched-link">{{ $course->name }}</a></h2>
-                            <p>{{ $course->code }}, {{ $course->studyProgram->degree }} {{ $course->studyProgram->name }}</p>
+                            <p>{{ $course->code }}, {{ $course->program_label }}</p>
                             <p>{{ $course->credits }} SKS, semester {{ $course->semester }}</p>
                         </div>
                     </div>

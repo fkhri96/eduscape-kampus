@@ -28,10 +28,7 @@ class UserController extends Controller
                 ->when($request->filled('role'), fn ($query) => $query->where('role', $request->role))
                 ->when($prodi === 'kosong', fn ($query) => $query->whereNull('study_program_id'))
                 ->when($prodi !== '' && $prodi !== 'kosong', fn ($query) => $query->where('study_program_id', (int) $prodi))
-                ->when($students, fn ($query) => $query
-                    ->orderByRaw('study_program_id is null')
-                    ->orderBy(StudyProgram::select('name')->whereColumn('study_programs.id', 'users.study_program_id'))
-                    ->orderBy('study_program_id')->orderBy('name'))
+                ->when($students, fn ($query) => $query->orderByProgram())
                 ->latest()->latest('id')
                 // Satu prodi cukup dilihat di satu halaman
                 ->paginate($prodi !== '' ? 50 : 10)

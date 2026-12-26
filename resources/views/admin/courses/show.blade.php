@@ -25,6 +25,7 @@
                 @else
                     <ul class="panel-daftar">
                         @foreach ($course->students as $student)
+                            @include('courses._judul-prodi', ['daftar' => $course->students])
                             <li>
                                 <x-avatar :pengguna="$student" />
                                 <div class="teks">{{ $student->name }}<small>{{ $student->nim ?? $student->email }}</small></div>

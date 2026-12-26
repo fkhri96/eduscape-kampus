@@ -44,10 +44,11 @@ class StudentSeeder extends Seeder
                 }
             }
 
-            // Didaftarkan ke mata kuliah semester 1 prodinya yang sudah punya jadwal
-            $students = User::whereIn('nim', array_column($rows, 0))->get()->groupBy('study_program_id');
+            // Didaftarkan ke mata kuliah semester 1 yang sudah punya jadwal: yang wajib untuk semua prodi, sisanya untuk prodinya sendiri
+            $students = User::whereIn('nim', array_column($rows, 0))->get();
             foreach (Course::where('semester', 1)->has('schedules')->get() as $course) {
-                $course->students()->syncWithoutDetaching($students->get($course->study_program_id, collect())->modelKeys());
+                $participants = $course->is_general ? $students : $students->where('study_program_id', $course->study_program_id);
+                $course->students()->syncWithoutDetaching($participants->modelKeys());
             }
 
             $accounts->save();

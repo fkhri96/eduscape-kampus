@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,6 +16,9 @@ class Course extends Model
     // Batas pilihan di form dan validasi
     public const MAX_CREDITS = 6;
     public const MAX_SEMESTER = 8;
+
+    // Awalan kode mata kuliah wajib, yang pesertanya dari semua prodi
+    public const GENERAL_PREFIX = 'MWK';
 
     protected $fillable = ['study_program_id', 'lecturer_id', 'code', 'name', 'credits', 'semester'];
 
@@ -30,6 +34,17 @@ class Course extends Model
     public function studyProgram(): BelongsTo
     {
         return $this->belongsTo(StudyProgram::class);
+    }
+
+    protected function isGeneral(): Attribute
+    {
+        return Attribute::get(fn () => str_starts_with($this->code, self::GENERAL_PREFIX));
+    }
+
+    // Dipakai di halaman dosen dan mahasiswa
+    protected function programLabel(): Attribute
+    {
+        return Attribute::get(fn () => $this->is_general ? 'Wajib semua prodi' : "{$this->studyProgram->degree} {$this->studyProgram->name}");
     }
 
     // Dosen pengampu, boleh kosong
