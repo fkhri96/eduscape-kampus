@@ -1,11 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.dasbor')
 
 @section('title', 'Mata Kuliah | EduSpace Campus')
 
-@section('content')
+@section('isi')
 <main class="container py-4 py-lg-5">
-    <a href="{{ route('dashboard') }}" class="btn btn-light border btn-baris mb-4">Kembali ke Dashboard</a>
-
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
         <div>
             <h1 class="h3 fw-bold mb-1">Mata Kuliah</h1>

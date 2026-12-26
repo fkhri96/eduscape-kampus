@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.dasbor')
 
 @section('title', 'Manajemen Pengguna')
 
@@ -11,7 +11,7 @@
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" rel="stylesheet">
 @endpush
 
-@section('content')
+@section('isi')
 
 <style>
     .users-page {
@@ -44,7 +44,6 @@
         flex-wrap: wrap;
     }
 
-    .users-page .btn-dashboard,
     .users-page .btn-add-user {
         display: inline-flex;
         align-items: center;
@@ -56,19 +55,6 @@
         font-weight: 700;
         text-decoration: none;
         transition: all .2s ease;
-    }
-
-    .users-page .btn-dashboard {
-        background: #fff;
-        color: #475569;
-        border: 1px solid #e2e8f0;
-    }
-
-    .users-page .btn-dashboard:hover {
-        background: #f8fafc;
-        color: var(--primary);
-        border-color: var(--color-primary);
-        transform: translateY(-1px);
     }
 
     .users-page .btn-add-user {
@@ -341,19 +327,9 @@
         color: var(--color-primary);
         margin-bottom: 15px;
     }
-
-    /* Responsif HP */
-    @media (max-width: 575.98px) {
-        .users-page .header-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            width: 100%;
-            gap: 8px;
-        }
-    }
 </style>
 
-<div class="container-fluid users-page">
+<main class="container-fluid users-page">
 
     {{-- Header halaman --}}
     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
@@ -361,16 +337,13 @@
             <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-2">
                 <i class="fas fa-layer-group me-1"></i> Admin Panel
             </span>
-            <h2 class="page-title mb-2">Manajemen Pengguna</h2>
+            <h1 class="page-title mb-2">Manajemen Pengguna</h1>
             <p class="page-description mb-0">
                 Kelola akun Admin, Dosen, dan Mahasiswa dengan mudah dan terpusat.
             </p>
         </div>
 
         <div class="header-actions">
-            <a href="{{ route('dashboard') }}" class="btn-dashboard">
-                <i class="fas fa-arrow-left"></i> Dashboard
-            </a>
             <a href="{{ route('admin.users.create') }}" class="btn-add-user">
                 <i class="fas fa-user-plus"></i> Tambah Pengguna
             </a>
@@ -569,5 +542,5 @@
         <i class="fas fa-graduation-cap me-1"></i> EduSpace Campus &copy; {{ date('Y') }}
     </div>
 
-</div>
+</main>
 @endsection

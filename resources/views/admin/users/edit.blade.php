@@ -1,9 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.dasbor')
 
 @section('title', 'Edit Pengguna')
 
-@section('content')
-<div class="container py-5">
+@section('isi')
+<main class="container py-5">
     <!-- Header Bagian Atas -->
     <div class="row justify-content-center mb-4">
         <div class="col-lg-8">
@@ -13,7 +13,7 @@
                     <li class="breadcrumb-item active text-primary fw-semibold" aria-current="page">Edit Pengguna</li>
                 </ol>
             </nav>
-            <h2 class="fw-bold text-dark mb-1">Edit Pengguna</h2>
+            <h1 class="h2 fw-bold text-dark mb-1">Edit Pengguna</h1>
             <p class="text-muted">Perbarui informasi akun dan hak akses pengguna di lingkungan kampus.</p>
         </div>
     </div>
@@ -106,5 +106,5 @@
             </div>
         </div>
     </div>
-</div>
+</main>
 @endsection

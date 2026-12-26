@@ -7,6 +7,7 @@ use App\Models\Course;
 use App\Models\Faculty;
 use App\Models\StudyProgram;
 use App\Models\User;
+use App\Support\AcademicFollowUps;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
@@ -29,7 +30,7 @@ class ReportController extends Controller
             'filter' => $filter,
             'faculties' => Faculty::orderBy('name')->get(),
             'report' => $this->report($filter),
-            'followUps' => $this->followUps(),
+            'followUps' => AcademicFollowUps::all(),
             'hasCourses' => Course::exists(),
         ]);
     }
@@ -184,19 +185,6 @@ class ReportController extends Controller
     private function countStudents(Collection $courses): int
     {
         return $courses->flatMap->students->unique('id')->count();
-    }
-
-    // Data yang belum lengkap beserta halaman untuk membereskannya
-    private function followUps(): Collection
-    {
-        $active = fn (string $role) => User::where('role', $role)->where('is_active', true);
-
-        return collect([
-            [Course::whereNull('lecturer_id')->count(), 'mata kuliah belum punya dosen', route('admin.courses.index', ['perlu' => 'dosen'])],
-            [Course::doesntHave('students')->count(), 'mata kuliah belum punya peserta', route('admin.courses.index', ['perlu' => 'peserta'])],
-            [$active('dosen')->doesntHave('taughtCourses')->count(), 'dosen belum mengampu mata kuliah', route('admin.reports.index', ['jenis' => 'dosen'])],
-            [$active('mahasiswa')->doesntHave('enrolledCourses')->count(), 'mahasiswa belum terdaftar di mata kuliah', route('admin.reports.index', ['jenis' => 'mahasiswa'])],
-        ])->filter(fn ($item) => $item[0] > 0);
     }
 
     private function csvCell(string|int $value): string

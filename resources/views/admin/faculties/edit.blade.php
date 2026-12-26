@@ -1,8 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.dasbor')
 
 @section('title', 'Edit Fakultas | EduSpace Campus')
 
-@section('content')
+@section('isi')
 <main class="container py-4 py-lg-5" style="max-width: 720px;">
     <h1 class="h3 fw-bold mb-3">Edit Fakultas</h1>
     <div class="garis-kop mb-4"></div>

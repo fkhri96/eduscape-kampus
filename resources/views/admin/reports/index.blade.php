@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.dasbor')
 
 @section('title', 'Laporan Akademik | EduSpace Campus')
 
@@ -7,10 +7,8 @@
     $saringan = array_filter(['fakultas' => $filter['fakultas']?->id, 'semester' => $filter['semester']]);
 @endphp
 
-@section('content')
+@section('isi')
 <main class="container py-4 py-lg-5 laporan">
-    <a href="{{ route('dashboard') }}" class="btn btn-light border btn-baris mb-4 bukan-cetak">Kembali ke Dashboard</a>
-
     <div class="bukan-cetak mb-3">
         <h1 class="h3 fw-bold mb-1">Laporan Akademik</h1>
         <p class="text-body-secondary mb-0">Rekap mata kuliah, dosen, dan mahasiswa dari data yang tersimpan saat ini.</p>
