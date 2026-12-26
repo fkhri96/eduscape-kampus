@@ -1,12 +1,16 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GradeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MaterialController;
+use App\Http\Controllers\QuizAttemptController;
+use App\Http\Controllers\QuizController;
+use App\Http\Controllers\WorkController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\FacultyController;
 use App\Http\Controllers\Admin\StudyProgramController;
@@ -45,6 +49,12 @@ Route::middleware('auth')->group(function () {
     // Dosen pengampu dan mahasiswa peserta memakai alamat file yang sama. Aksesnya diperiksa di controller.
     Route::get('/materi/{material}/file', [MaterialController::class, 'file'])
         ->name('materials.file');
+
+    Route::get('/tugas/{assignment}/file', [AssignmentController::class, 'file'])
+        ->name('assignments.file');
+
+    Route::get('/pengumpulan/{submission}/file', [AssignmentController::class, 'submissionFile'])
+        ->name('submissions.file');
 
 });
 
@@ -144,6 +154,30 @@ Route::middleware(['auth', 'role:dosen'])
                 Route::put('/', [GradeController::class, 'update'])->name('update');
             });
 
+        Route::get('/tugas', [WorkController::class, 'courses'])
+            ->name('work.index');
+
+        // Tugas dan kuis per mata kuliah, hanya untuk pengampunya
+        Route::prefix('/mata-kuliah/{course}')
+            ->name('courses.')
+            ->middleware('can:teach,course')
+            ->scopeBindings()
+            ->group(function () {
+                Route::get('/tugas', [WorkController::class, 'index'])->name('work.index');
+
+                Route::resource('tugas', AssignmentController::class)->except('index')
+                    ->names('assignments')->parameters(['tugas' => 'assignment']);
+                Route::put('/tugas/{assignment}/nilai', [AssignmentController::class, 'grade'])->name('assignments.grade');
+
+                Route::resource('kuis', QuizController::class)->except('index')
+                    ->names('quizzes')->parameters(['kuis' => 'quiz']);
+                Route::put('/kuis/{quiz}/terbit', [QuizController::class, 'publish'])->name('quizzes.publish');
+                Route::post('/kuis/{quiz}/soal', [QuizController::class, 'storeQuestion'])->name('quizzes.questions.store');
+                Route::get('/kuis/{quiz}/soal/{question}/edit', [QuizController::class, 'editQuestion'])->name('quizzes.questions.edit');
+                Route::put('/kuis/{quiz}/soal/{question}', [QuizController::class, 'updateQuestion'])->name('quizzes.questions.update');
+                Route::delete('/kuis/{quiz}/soal/{question}', [QuizController::class, 'destroyQuestion'])->name('quizzes.questions.destroy');
+            });
+
         // Materi per mata kuliah, hanya untuk pengampunya
         Route::prefix('/mata-kuliah/{course}/materi')
             ->name('courses.materials.')
@@ -177,6 +211,22 @@ Route::middleware(['auth', 'role:mahasiswa'])
 
         Route::get('/materi', [MaterialController::class, 'latest'])
             ->name('materials.index');
+
+        Route::get('/tugas', [WorkController::class, 'mine'])
+            ->name('work.index');
+
+        // Mengerjakan tugas dan kuis, hanya untuk pesertanya
+        Route::prefix('/mata-kuliah/{course}')
+            ->middleware('can:attend,course')
+            ->scopeBindings()
+            ->group(function () {
+                Route::get('/tugas/{assignment}', [AssignmentController::class, 'open'])->name('assignments.show');
+                Route::put('/tugas/{assignment}', [AssignmentController::class, 'submit'])->name('assignments.submit');
+                Route::get('/kuis/{quiz}', [QuizAttemptController::class, 'show'])->name('quizzes.show');
+                Route::post('/kuis/{quiz}/mulai', [QuizAttemptController::class, 'start'])->name('quizzes.start');
+                Route::put('/kuis/{quiz}/jawaban', [QuizAttemptController::class, 'save'])->name('quizzes.save');
+                Route::post('/kuis/{quiz}/kumpulkan', [QuizAttemptController::class, 'finish'])->name('quizzes.finish');
+            });
 
         Route::get('/nilai', [GradeController::class, 'mine'])
             ->name('grades.index');

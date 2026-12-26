@@ -23,7 +23,7 @@ class DashboardController extends Controller
                 'features' => [
                     ['Mata kuliah yang diampu', 'bi-journal-text', 'dosen.courses.index', 'Lihat daftar dan pesertanya'],
                     ['Materi pembelajaran', 'bi-folder2-open', 'dosen.materials.index', 'Unggah dan atur per pertemuan'],
-                    ['Tugas dan kuis'],
+                    ['Tugas dan kuis', 'bi-pencil-square', 'dosen.work.index', 'Buat, terbitkan, lalu periksa'],
                     ['Penilaian mahasiswa', 'bi-clipboard-check', 'dosen.grades.index', 'Isi nilai tugas, UTS, dan UAS'],
                 ],
             ]),
@@ -33,7 +33,7 @@ class DashboardController extends Controller
                 'features' => [
                     ['Mata kuliah saya', 'bi-journal-text', 'mahasiswa.courses.index', 'Lihat daftar dan dosennya'],
                     ['Materi belajar', 'bi-folder2-open', 'mahasiswa.materials.index', 'Buka materi dari dosenmu'],
-                    ['Tugas dan kuis'],
+                    ['Tugas dan kuis', 'bi-pencil-square', 'mahasiswa.work.index', 'Kerjakan sebelum batas waktunya'],
                     ['Nilai', 'bi-clipboard-check', 'mahasiswa.grades.index', 'Lihat nilai tiap mata kuliah'],
                 ],
             ]),

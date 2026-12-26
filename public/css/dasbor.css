@@ -239,6 +239,37 @@
 .tabel-nilai .hasil { min-width: 64px; font-variant-numeric: tabular-nums; }
 .kosong-nilai { color: var(--color-text-body); }
 
+/* ===== Tugas dan kuis ===== */
+.teks-panjang { max-width: 75ch; margin: 0; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
+.nilai-tugas { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.nilai-tugas .form-control { min-height: 44px; }
+.hasil-nilai { margin-top: 16px; padding: 16px 20px; border-radius: 14px; background: var(--color-bg-tint); }
+.hasil-nilai p { margin: 0; }
+.hasil-nilai strong { margin-left: 6px; font-size: 1.5rem; font-weight: 700; }
+.aturan { margin: 0 0 20px; padding-left: 20px; line-height: 1.8; }
+.isi-pilihan { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.isi-pilihan label { display: flex; flex: none; align-items: center; gap: 10px; min-width: 60px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.isi-pilihan .form-check-input, .soal-kuis .form-check-input { flex: none; width: 20px; height: 20px; margin: 0; border-color: var(--color-border-input); }
+.soal-baris { padding: 20px 24px; border-top: 1px solid var(--garis); }
+.soal h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.soal ul { margin: 0; padding: 0; list-style: none; }
+.soal li { display: flex; gap: 10px; padding: 6px 0; line-height: 1.5; overflow-wrap: anywhere; }
+.soal li span { min-width: 0; }
+.soal small { margin-left: 6px; font-size: .8125rem; font-weight: 600; }
+.soal .bi-circle { color: var(--color-border-input); }
+.soal .benar { font-weight: 600; color: var(--color-primary); }
+.soal .salah { color: #A3261C; }
+.waktu-kuis { position: sticky; top: 12px; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-bottom: 16px; padding: 14px 24px; border-radius: 16px; background: var(--color-primary); color: #fff; font-size: .875rem; }
+.waktu-kuis p { margin: 0; }
+.waktu-kuis strong { margin-left: 8px; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.soal-kuis { min-width: 0; margin-bottom: 16px; padding: 20px 24px; scroll-margin-top: 90px; }
+.soal-kuis legend { float: left; width: 100%; margin-bottom: 12px; font-size: 1rem; font-weight: 600; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.soal-kuis label { clear: both; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border: 1px solid var(--color-border-input); border-radius: 12px; line-height: 1.5; cursor: pointer; }
+.soal-kuis label + label { margin-top: 8px; }
+.soal-kuis label:hover { background: var(--color-bg-subtle); }
+.soal-kuis label:has(:checked) { border-color: var(--color-primary); background: var(--color-bg-tint); box-shadow: inset 0 0 0 1px var(--color-primary); }
+.soal-kuis label span { min-width: 0; overflow-wrap: anywhere; }
+
 /* ===== Dashboard dosen dan mahasiswa ===== */
 .akses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0 0 16px; padding: 0; list-style: none; }
 .akses li > * { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 20px; border: 1px solid var(--garis); border-radius: 20px; background: #fff; color: var(--color-text-heading); text-decoration: none; }
@@ -300,6 +331,10 @@
     .panel-daftar, .batang { padding-left: 6px; padding-right: 6px; }
     .panel-kerja p { padding-left: 18px; padding-right: 18px; }
     .materi .aksi { padding-left: 0; }
+    .soal-baris, .soal-kuis { padding: 18px; }
+    .nilai-tugas { grid-template-columns: 1fr; }
+    .nilai-tugas > :first-child { max-width: 140px; }
+    .waktu-kuis { top: 8px; padding: 12px 18px; }
 }
 @media (max-width: 575.98px) {
     .kartu-angka { gap: 12px; }

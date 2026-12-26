@@ -35,6 +35,12 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
+    // File tugas yang dikumpulkan ikut terhapus bersama akunnya
+    protected static function booted(): void
+    {
+        static::deleting(fn (User $user) => $user->submissions->each->delete());
+    }
+
     // Mata kuliah yang diampu (dosen)
     public function taughtCourses(): HasMany
     {
@@ -46,5 +52,16 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Course::class)
             ->using(Enrollment::class)->withPivot(Enrollment::SCORES)->withTimestamps();
+    }
+
+    // Tugas yang dikumpulkan (mahasiswa)
+    public function submissions(): HasMany
+    {
+        return $this->hasMany(Submission::class);
+    }
+
+    public function quizAttempts(): HasMany
+    {
+        return $this->hasMany(QuizAttempt::class);
     }
 }

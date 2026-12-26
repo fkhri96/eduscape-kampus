@@ -13,11 +13,13 @@
             'dosen' => [
                 ['Mata Kuliah', 'bi-journal-text', 'dosen.courses.index', ['dosen.courses.index', 'dosen.courses.show']],
                 ['Materi', 'bi-folder2-open', 'dosen.materials.index', ['dosen.materials.*', 'dosen.courses.materials.*']],
+                ['Tugas & Kuis', 'bi-pencil-square', 'dosen.work.index', ['dosen.work.*', 'dosen.courses.work.*', 'dosen.courses.assignments.*', 'dosen.courses.quizzes.*']],
                 ['Penilaian', 'bi-clipboard-check', 'dosen.grades.index', ['dosen.grades.*', 'dosen.courses.grades.*']],
             ],
             default => [
                 ['Mata Kuliah', 'bi-journal-text', 'mahasiswa.courses.index', ['mahasiswa.courses.*']],
                 ['Materi', 'bi-folder2-open', 'mahasiswa.materials.index', ['mahasiswa.materials.*']],
+                ['Tugas & Kuis', 'bi-pencil-square', 'mahasiswa.work.index', ['mahasiswa.work.*', 'mahasiswa.assignments.*', 'mahasiswa.quizzes.*']],
                 ['Nilai', 'bi-clipboard-check', 'mahasiswa.grades.index', ['mahasiswa.grades.*']],
             ],
         },

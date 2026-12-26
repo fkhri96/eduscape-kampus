@@ -18,10 +18,13 @@ class Course extends Model
 
     protected $fillable = ['study_program_id', 'lecturer_id', 'code', 'name', 'credits', 'semester'];
 
-    // Materi dihapus satu per satu supaya filenya ikut terhapus, tidak hanya barisnya di database
+    // Materi dan tugas dihapus satu per satu supaya filenya ikut terhapus, tidak hanya barisnya di database
     protected static function booted(): void
     {
-        static::deleting(fn (Course $course) => $course->materials->each->delete());
+        static::deleting(function (Course $course) {
+            $course->materials->each->delete();
+            $course->assignments->each->delete();
+        });
     }
 
     public function studyProgram(): BelongsTo
@@ -45,5 +48,15 @@ class Course extends Model
     public function materials(): HasMany
     {
         return $this->hasMany(Material::class);
+    }
+
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
+    public function quizzes(): HasMany
+    {
+        return $this->hasMany(Quiz::class);
     }
 }

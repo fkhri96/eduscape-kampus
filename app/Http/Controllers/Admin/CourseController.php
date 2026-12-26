@@ -15,7 +15,7 @@ class CourseController extends Controller
     public function index(Request $request)
     {
         $courses = Course::with(['studyProgram', 'lecturer'])
-            ->withCount(['students', 'materials'])
+            ->withCount(['students', 'materials', 'assignments', 'quizzes'])
             ->when($request->filled('search'), function ($query) use ($request) {
                 $search = $request->string('search');
                 $query->where(fn ($q) => $q->where('name', 'like', "%{$search}%")
