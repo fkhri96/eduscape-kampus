@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Support\ProfilePhoto;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -21,6 +23,7 @@ class User extends Authenticatable
         'role',
         'nim',
         'nidn',
+        'study_program_id',
         'is_active',
         'password',
     ];
@@ -35,10 +38,17 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    // File tugas yang dikumpulkan ikut terhapus bersama akunnya
+    // Foto profil dan file tugas yang dikumpulkan ikut terhapus bersama akunnya
     protected static function booted(): void
     {
         static::deleting(fn (User $user) => $user->submissions->each->delete());
+        static::deleted(fn (User $user) => ProfilePhoto::delete($user->photo_path));
+    }
+
+    // Prodi tempat kuliah (mahasiswa)
+    public function studyProgram(): BelongsTo
+    {
+        return $this->belongsTo(StudyProgram::class);
     }
 
     // Mata kuliah yang diampu (dosen)

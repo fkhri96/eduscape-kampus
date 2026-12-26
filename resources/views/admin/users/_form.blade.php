@@ -37,6 +37,26 @@
     </fieldset>
 </x-bagian>
 
+<x-bagian judul="Data mahasiswa" ikon="bi-mortarboard" keterangan="Hanya untuk peran mahasiswa.">
+    <div class="col-md-5">
+        <label for="nim" class="form-label">NIM</label>
+        <input type="text" id="nim" name="nim" maxlength="30" autocomplete="off" class="form-control @error('nim') is-invalid @enderror"
+               value="{{ old('nim', $user->nim) }}" @error('nim') aria-invalid="true" aria-describedby="nim-error" @enderror>
+        @error('nim') <div id="nim-error" class="invalid-feedback">{{ $message }}</div> @enderror
+    </div>
+    <div class="col-md-7">
+        <label for="study_program_id" class="form-label">Program studi</label>
+        <select id="study_program_id" name="study_program_id" class="form-select @error('study_program_id') is-invalid @enderror"
+                @error('study_program_id') aria-invalid="true" aria-describedby="prodi-error" @enderror>
+            <option value="">Belum ditentukan</option>
+            @foreach ($studyPrograms as $prodi)
+                <option value="{{ $prodi->id }}" @selected(old('study_program_id', $user->study_program_id) == $prodi->id)>{{ $prodi->degree }} {{ $prodi->name }}</option>
+            @endforeach
+        </select>
+        @error('study_program_id') <div id="prodi-error" class="invalid-feedback">{{ $message }}</div> @enderror
+    </div>
+</x-bagian>
+
 <x-bagian judul="Password" ikon="bi-key" :keterangan="$user->exists ? 'Kosongkan kalau tidak ingin menggantinya.' : 'Berikan ke pemilik akun setelah disimpan.'">
     <div class="col-md-6">
         <label for="password" class="form-label">{{ $user->exists ? 'Password baru' : 'Password' }}</label>

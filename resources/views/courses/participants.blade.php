@@ -18,7 +18,7 @@
             <ul class="panel-daftar">
                 @foreach ($course->students as $student)
                     <li>
-                        <x-avatar :nama="$student->name" />
+                        <x-avatar :pengguna="$student" />
                         <div class="teks">{{ $student->name }}<small>{{ $student->nim ?? $student->email }}</small></div>
                     </li>
                 @endforeach

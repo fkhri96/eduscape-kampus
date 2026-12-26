@@ -32,6 +32,9 @@
 .rail li a[aria-current] { background: var(--color-accent); color: var(--color-text-heading); font-weight: 600; }
 .rail nav { margin-top: 24px; }
 .rail-profil { display: flex; align-items: center; gap: 12px; margin: auto 0 6px; padding: 16px 4px 0; border-top: 1px solid var(--color-primary-light); font-size: .875rem; font-weight: 600; line-height: 1.35; }
+.rail-profil { color: #fff; text-decoration: none; }
+.rail-profil:hover .avatar, .rail-profil[aria-current] .avatar { box-shadow: 0 0 0 2px var(--color-accent); }
+.rail-profil:hover .rail-nama { text-decoration: underline; }
 .rail-profil .rail-nama { overflow: hidden; min-width: 0; text-overflow: ellipsis; }
 .rail-profil small { display: block; font-weight: 400; color: var(--color-text-on-dark-muted); }
 .rail-profil .avatar { background: var(--color-primary-light); color: #fff; }
@@ -40,6 +43,18 @@
 .halaman { width: 100%; max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
 .halaman-sempit { max-width: 1000px; }
 .avatar { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-bg-tint); color: var(--color-primary); font-size: .8125rem; font-weight: 600; letter-spacing: .02em; }
+img.avatar { object-fit: cover; }
+.atur-foto { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px 24px; }
+.atur-foto .avatar { width: 112px; height: 112px; font-size: 2rem; }
+.atur-foto [hidden] { display: none; }
+.geser-foto { flex: none; width: 220px; }
+.bingkai-foto { position: relative; overflow: hidden; width: 220px; height: 220px; margin-bottom: 12px; border-radius: 50%; background: var(--color-bg-tint); cursor: grab; touch-action: none; user-select: none; }
+.bingkai-foto:active { cursor: grabbing; }
+.bingkai-foto img { position: absolute; top: 0; left: 0; max-width: none; pointer-events: none; }
+.geser-foto .form-range { height: 44px; }
+.geser-foto .form-range::-webkit-slider-thumb { background: var(--color-primary); }
+.geser-foto .form-range::-moz-range-thumb { background: var(--color-primary); }
+.atur-foto form { flex: 1 1 260px; min-width: 0; }
 .ubin { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--color-bg-tint); color: var(--color-primary); font-size: 1.25rem; line-height: 1; }
 .ubin-emas { background: var(--lunak-emas); color: var(--teks-emas); }
 .ubin-merah { background: #FDF0EF; color: #A3261C; }
@@ -271,7 +286,7 @@
 .soal-kuis label span { min-width: 0; overflow-wrap: anywhere; }
 
 /* ===== Dashboard dosen dan mahasiswa ===== */
-.akses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0 0 16px; padding: 0; list-style: none; }
+.akses { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 0 0 16px; padding: 0; list-style: none; }
 .akses li > * { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 20px; border: 1px solid var(--garis); border-radius: 20px; background: #fff; color: var(--color-text-heading); text-decoration: none; }
 .akses strong { font-weight: 600; }
 .akses small { font-size: .8125rem; color: var(--color-text-body); }
@@ -379,4 +394,18 @@
     .laporan .panel { border: 0; border-radius: 0; overflow: visible; }
     .tabel-laporan tr { break-inside: avoid; }
     .tabel-laporan tfoot { display: table-row-group; }
+}
+
+/* Jadwal kuliah */
+.jadwal { display: grid; gap: 16px; }
+.jadwal-jam { flex: none; width: 112px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-primary); }
+.jadwal .teks a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
+.jadwal .teks a:hover { color: var(--color-primary); text-decoration: underline; }
+.formulir-jadwal { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: start; gap: 16px; padding: 20px 24px 24px; border-top: 1px solid var(--garis); }
+.formulir-jadwal .btn { min-height: 48px; margin-top: 30px; padding-inline: 12px; white-space: nowrap; }
+@media (max-width: 575.98px) {
+    .jadwal .panel-daftar li { flex-direction: column; align-items: flex-start; gap: 0; }
+    .jadwal-jam { width: auto; }
+    .formulir-jadwal { padding: 18px; }
+    .formulir-jadwal .btn { margin-top: 0; }
 }

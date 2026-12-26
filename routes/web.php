@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
@@ -10,12 +11,14 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\QuizAttemptController;
 use App\Http\Controllers\QuizController;
+use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\WorkController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\FacultyController;
 use App\Http\Controllers\Admin\StudyProgramController;
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\ScheduleController as AdminScheduleController;
 
 // ========================================
 // HALAMAN UTAMA
@@ -45,6 +48,17 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+
+    // Jadwal mingguan, isinya mengikuti peran
+    Route::get('/jadwal', [ScheduleController::class, 'index'])->name('schedules.index');
+
+    // Pengaturan akun sendiri, untuk semua peran
+    Route::get('/akun', [AccountController::class, 'edit'])->name('account.edit');
+    Route::put('/akun', [AccountController::class, 'update'])->name('account.update');
+    Route::put('/akun/password', [AccountController::class, 'updatePassword'])->name('account.password');
+    Route::put('/akun/foto', [AccountController::class, 'updatePhoto'])->name('account.photo.update');
+    Route::delete('/akun/foto', [AccountController::class, 'destroyPhoto'])->name('account.photo.destroy');
+    Route::get('/foto/{user}', [AccountController::class, 'photo'])->name('account.photo');
 
     // Dosen pengampu dan mahasiswa peserta memakai alamat file yang sama. Aksesnya diperiksa di controller.
     Route::get('/materi/{material}/file', [MaterialController::class, 'file'])
@@ -113,6 +127,13 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::delete('/courses/{course}/students/{student}', [AdminCourseController::class, 'removeStudent'])
             ->name('courses.students.destroy');
+
+        Route::post('/courses/{course}/schedules', [AdminScheduleController::class, 'store'])
+            ->name('courses.schedules.store');
+
+        Route::delete('/courses/{course}/schedules/{schedule}', [AdminScheduleController::class, 'destroy'])
+            ->scopeBindings()
+            ->name('courses.schedules.destroy');
 
         // ---------------------------------
         // Laporan Akademik

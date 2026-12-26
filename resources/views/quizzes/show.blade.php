@@ -39,7 +39,7 @@
                     @foreach ($students as $student)
                         @php $attempt = $attempts->get($student->id); @endphp
                         <li>
-                            <x-avatar :nama="$student->name" />
+                            <x-avatar :pengguna="$student" />
                             <div class="teks">
                                 <h3>{{ $student->name }}</h3>
                                 <small>{{ $attempt?->submitted_at ? 'Dikumpulkan ' . $quiz->wib($attempt->submitted_at) : ($attempt ? 'Sedang mengerjakan' : ($quiz->isPastDue() ? 'Tidak mengerjakan' : 'Belum mengerjakan')) }}</small>

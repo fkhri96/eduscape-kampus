@@ -24,7 +24,7 @@
                 @foreach ($students as $student)
                     @php $submission = $submissions->get($student->id); @endphp
                     <li>
-                        <x-avatar :nama="$student->name" />
+                        <x-avatar :pengguna="$student" />
                         <div class="teks">
                             <h3>{{ $student->name }}</h3>
                             @if (! $submission)

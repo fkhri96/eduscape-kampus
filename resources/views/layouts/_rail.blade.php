@@ -8,16 +8,19 @@
                 ['Pengguna', 'bi-people', 'admin.users.index', ['admin.users.*']],
                 ['Fakultas & Prodi', 'bi-building', 'admin.faculties.index', ['admin.faculties.*', 'admin.study-programs.*']],
                 ['Mata Kuliah', 'bi-journal-text', 'admin.courses.index', ['admin.courses.*']],
+                ['Jadwal', 'bi-calendar-week', 'schedules.index', ['schedules.*']],
                 ['Laporan', 'bi-bar-chart', 'admin.reports.index', ['admin.reports.*']],
             ],
             'dosen' => [
                 ['Mata Kuliah', 'bi-journal-text', 'dosen.courses.index', ['dosen.courses.index', 'dosen.courses.show']],
+                ['Jadwal', 'bi-calendar-week', 'schedules.index', ['schedules.*']],
                 ['Materi', 'bi-folder2-open', 'dosen.materials.index', ['dosen.materials.*', 'dosen.courses.materials.*']],
                 ['Tugas & Kuis', 'bi-pencil-square', 'dosen.work.index', ['dosen.work.*', 'dosen.courses.work.*', 'dosen.courses.assignments.*', 'dosen.courses.quizzes.*']],
                 ['Penilaian', 'bi-clipboard-check', 'dosen.grades.index', ['dosen.grades.*', 'dosen.courses.grades.*']],
             ],
             default => [
                 ['Mata Kuliah', 'bi-journal-text', 'mahasiswa.courses.index', ['mahasiswa.courses.*']],
+                ['Jadwal', 'bi-calendar-week', 'schedules.index', ['schedules.*']],
                 ['Materi', 'bi-folder2-open', 'mahasiswa.materials.index', ['mahasiswa.materials.*']],
                 ['Tugas & Kuis', 'bi-pencil-square', 'mahasiswa.work.index', ['mahasiswa.work.*', 'mahasiswa.assignments.*', 'mahasiswa.quizzes.*']],
                 ['Nilai', 'bi-clipboard-check', 'mahasiswa.grades.index', ['mahasiswa.grades.*']],
@@ -69,10 +72,10 @@
             </ul>
         </nav>
 
-        <div class="rail-profil">
-            <x-avatar :nama="auth()->user()->name" />
-            <span class="rail-nama">{{ auth()->user()->name }}<small>{{ ucfirst(auth()->user()->role) }}</small></span>
-        </div>
+        <a href="{{ route('account.edit') }}" class="rail-profil" @if (request()->routeIs('account.*')) aria-current="page" @endif>
+            <x-avatar :pengguna="auth()->user()" />
+            <span class="rail-nama">{{ auth()->user()->name }}<small>{{ ucfirst(auth()->user()->role) }}, pengaturan akun</small></span>
+        </a>
 
         <form action="{{ route('logout') }}" method="POST" data-konfirmasi="Kamu perlu login lagi untuk membuka dashboard."
               data-judul="Keluar dari akun?" data-tombol="Ya, keluar">
@@ -97,7 +100,7 @@
 
         // Hanya klik mouse yang perlu diingat. Klik dari keyboard punya detail 0.
         rail.addEventListener('click', (event) => {
-            if (!event.detail || !event.target.closest('#menu-sidebar a') || !matchMedia('(hover: hover)').matches) return;
+            if (!event.detail || !event.target.closest('#menu-sidebar a, .rail-profil') || !matchMedia('(hover: hover)').matches) return;
             try { sessionStorage.setItem('sidebar', 'terbuka'); } catch {}
         });
 

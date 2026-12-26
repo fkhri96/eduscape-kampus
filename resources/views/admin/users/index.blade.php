@@ -30,14 +30,14 @@
                     <input type="hidden" name="role" value="{{ $peran }}">
                 @endif
                 <i class="bi bi-search" aria-hidden="true"></i>
-                <input type="search" name="search" class="form-control" value="{{ $search }}" placeholder="Nama atau email" aria-label="Cari nama atau email">
+                <input type="search" name="search" class="form-control" value="{{ $search }}" placeholder="Nama, email, atau NIM" aria-label="Cari nama, email, atau NIM">
                 <button type="submit" class="btn btn-primary">Cari</button>
             </form>
         </div>
 
         @if ($users->isEmpty())
             <x-kosong judul="Tidak ada yang cocok" ikon="bi-search" class="border-0">
-                <p>{{ $search !== '' ? "Tidak ada akun dengan nama atau email \"{$search}\"." : 'Belum ada akun dengan peran ini.' }}</p>
+                <p>{{ $search !== '' ? "Tidak ada akun dengan nama, email, atau NIM \"{$search}\"." : 'Belum ada akun dengan peran ini.' }}</p>
                 <a href="{{ route('admin.users.index') }}" class="btn btn-polos btn-baris">Tampilkan semua</a>
             </x-kosong>
         @else
@@ -55,8 +55,9 @@
                         <tr>
                             <td>
                                 <div class="nama-data">
-                                    <x-avatar :nama="$user->name" />
-                                    <div><strong>{{ $user->name }}</strong><small>{{ $user->email }}</small></div>
+                                    <x-avatar :pengguna="$user" />
+                                    <div><strong>{{ $user->name }}</strong><small>{{ $user->email }}</small>
+                                        @if ($user->studyProgram) <small>{{ $user->nim }}, {{ $user->studyProgram->degree }} {{ $user->studyProgram->name }}</small> @endif</div>
                                 </div>
                             </td>
                             <td>

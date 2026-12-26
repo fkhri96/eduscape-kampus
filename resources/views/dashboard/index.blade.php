@@ -35,6 +35,12 @@
             <dd class="col-sm-9 text-break">{{ $user->name }}</dd>
             <dt class="col-sm-3 fw-normal text-body-secondary">Email</dt>
             <dd class="col-sm-9 text-break">{{ $user->email }}</dd>
+            @if ($user->studyProgram)
+                <dt class="col-sm-3 fw-normal text-body-secondary">NIM</dt>
+                <dd class="col-sm-9">{{ $user->nim }}</dd>
+                <dt class="col-sm-3 fw-normal text-body-secondary">Program studi</dt>
+                <dd class="col-sm-9">{{ $user->studyProgram->degree }} {{ $user->studyProgram->name }}</dd>
+            @endif
             <dt class="col-sm-3 fw-normal text-body-secondary">Peran</dt>
             <dd class="col-sm-9 mb-0">{{ ucfirst($user->role) }}</dd>
         </dl>

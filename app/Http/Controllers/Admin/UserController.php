@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\StudyProgram;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -15,11 +16,11 @@ class UserController extends Controller
     {
         $search = trim((string) $request->input('search'));
         $found = fn () => User::when($search !== '', fn ($query) => $query->where(
-            fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%")
+            fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%")->orWhere('nim', 'like', "%{$search}%")
         ));
 
         return view('admin.users.index', [
-            'users' => $found()
+            'users' => $found()->with('studyProgram')
                 ->when($request->filled('role'), fn ($query) => $query->where('role', $request->role))
                 ->latest()->latest('id')
                 ->paginate(10)
@@ -33,7 +34,7 @@ class UserController extends Controller
     // Menampilkan form tambah pengguna
     public function create()
     {
-        return view('admin.users.create', ['user' => new User()]);
+        return view('admin.users.create', ['user' => new User(), 'studyPrograms' => $this->studyPrograms()]);
     }
 
     // Menyimpan pengguna baru
@@ -54,7 +55,7 @@ class UserController extends Controller
     // Menampilkan form edit pengguna
     public function edit(User $user)
     {
-        return view('admin.users.edit', compact('user'));
+        return view('admin.users.edit', ['user' => $user, 'studyPrograms' => $this->studyPrograms()]);
     }
 
     // Memperbarui data pengguna
@@ -65,12 +66,18 @@ class UserController extends Controller
         $user->name = $data['name'];
         $user->email = $data['email'];
         $user->role = $data['role'];
+        $user->fill(collect($data)->only(['nim', 'study_program_id'])->all());
 
         if (!empty($data['password'])) {
             $user->password = Hash::make($data['password']);
         }
 
         $user->save();
+
+        // Admin yang mengganti password akunnya sendiri tidak ikut dikeluarkan
+        if ($user->is($request->user())) {
+            auth()->setUser($user);
+        }
 
         return redirect()
             ->route('admin.users.index')
@@ -94,11 +101,23 @@ class UserController extends Controller
             ->with('success', 'Data pengguna berhasil dihapus!');
     }
 
+    private function studyPrograms()
+    {
+        return StudyProgram::orderBy('name')->orderBy('degree')->get();
+    }
+
     private function validateUser(Request $request, ?User $user = null): array
     {
+        // NIM dan prodi hanya untuk mahasiswa
+        if ($request->input('role') !== 'mahasiswa') {
+            $request->merge(['nim' => null, 'study_program_id' => null]);
+        }
+
         return $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user)],
+            'nim' => ['sometimes', 'nullable', 'string', 'max:30', Rule::unique('users', 'nim')->ignore($user)],
+            'study_program_id' => ['sometimes', 'nullable', Rule::exists('study_programs', 'id')],
             'role' => ['required', Rule::in(array_keys(User::ROLES))],
             // Saat edit, password kosong berarti tidak diganti
             'password' => [$user ? 'nullable' : 'required', 'string', 'min:8', 'confirmed'],
@@ -107,6 +126,8 @@ class UserController extends Controller
             'max' => ':attribute maksimal :max karakter.',
             'email.email' => 'Tulis email yang lengkap, misalnya nama@kampus.ac.id.',
             'email.unique' => 'Email ini sudah dipakai akun lain.',
+            'nim.unique' => 'NIM ini sudah dipakai akun lain.',
+            'study_program_id.exists' => 'Program studi yang dipilih tidak ditemukan.',
             'role.required' => 'Pilih peran pengguna.',
             'role.in' => 'Pilih peran dari daftar.',
             'password.min' => 'Password minimal :min karakter.',
@@ -114,6 +135,7 @@ class UserController extends Controller
         ], [
             'name' => 'Nama lengkap',
             'email' => 'Email',
+            'nim' => 'NIM',
             'password' => 'Password',
         ]);
     }

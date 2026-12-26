@@ -59,7 +59,7 @@
                         <tr>
                             <td>
                                 <div class="nama-data">
-                                    <x-avatar :nama="$student->name" />
+                                    <x-avatar :pengguna="$student" />
                                     <div><strong>{{ $student->name }}</strong><small>{{ $student->nim ?? $student->email }}</small></div>
                                 </div>
                             </td>

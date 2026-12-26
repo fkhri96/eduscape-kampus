@@ -45,6 +45,12 @@ class Course extends Model
             ->using(Enrollment::class)->withPivot(Enrollment::SCORES)->withTimestamps();
     }
 
+    // Jam kuliah, urut dari awal pekan
+    public function schedules(): HasMany
+    {
+        return $this->hasMany(CourseSchedule::class)->orderBy('day')->orderBy('starts_at');
+    }
+
     public function materials(): HasMany
     {
         return $this->hasMany(Material::class);

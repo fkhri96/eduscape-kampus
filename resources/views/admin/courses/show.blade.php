@@ -11,6 +11,8 @@
 
     @include('courses._info', ['tampilDosen' => true])
 
+    @include('admin.courses._jadwal')
+
     <div class="row g-3">
         <section class="col-xl-7" aria-labelledby="judul-peserta">
             <div class="panel">
@@ -24,7 +26,7 @@
                     <ul class="panel-daftar">
                         @foreach ($course->students as $student)
                             <li>
-                                <x-avatar :nama="$student->name" />
+                                <x-avatar :pengguna="$student" />
                                 <div class="teks">{{ $student->name }}<small>{{ $student->nim ?? $student->email }}</small></div>
                                 <form action="{{ route('admin.courses.students.destroy', [$course, $student]) }}" method="POST"
                                       data-konfirmasi="{{ $student->name }} tidak lagi terdaftar di {{ $course->name }} dan nilainya di sini ikut terhapus. Akunnya tetap ada."
@@ -60,7 +62,7 @@
                         {{-- Dimunculkan oleh script di bawah, supaya tidak jadi kolom mati tanpa JavaScript --}}
                         <div class="mb-3" id="kolom-cari" hidden>
                             <label for="cari-mahasiswa" class="form-label">Cari mahasiswa</label>
-                            <input type="search" id="cari-mahasiswa" class="form-control" placeholder="Nama, NIM, atau email" autocomplete="off">
+                            <input type="search" id="cari-mahasiswa" class="form-control" placeholder="Nama, NIM, atau prodi" autocomplete="off">
                         </div>
 
                         <fieldset>
@@ -71,7 +73,7 @@
                                         <input type="checkbox" class="form-check-input" name="students[]" value="{{ $student->id }}"
                                                @checked(in_array($student->id, old('students', [])))>
                                         <span class="text-break">{{ $student->name }}
-                                            <small class="d-block text-body-secondary">{{ $student->nim ?? $student->email }}</small></span>
+                                            <small class="d-block text-body-secondary">{{ $student->nim ?? $student->email }}{{ $student->studyProgram ? ', ' . $student->studyProgram->name : '' }}</small></span>
                                     </label>
                                 @endforeach
                             </div>
