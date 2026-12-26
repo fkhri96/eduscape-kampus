@@ -11,7 +11,7 @@ use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
-    // Menampilkan daftar mata kuliah dengan pencarian dan filter prodi
+    // Menampilkan daftar mata kuliah dengan pencarian, filter prodi, dan filter data yang belum lengkap
     public function index(Request $request)
     {
         $courses = Course::with(['studyProgram', 'lecturer'])
@@ -22,6 +22,8 @@ class CourseController extends Controller
                                            ->orWhere('code', 'like', "%{$search}%"));
             })
             ->when($request->filled('prodi'), fn ($query) => $query->where('study_program_id', $request->integer('prodi')))
+            ->when($request->input('perlu') === 'dosen', fn ($query) => $query->whereNull('lecturer_id'))
+            ->when($request->input('perlu') === 'peserta', fn ($query) => $query->doesntHave('students'))
             ->orderBy('code')
             ->paginate(10)
             ->withQueryString();
@@ -29,7 +31,7 @@ class CourseController extends Controller
         return view('admin.courses.index', [
             'courses' => $courses,
             'studyPrograms' => $this->studyPrograms(),
-            'disaring' => $request->filled('search') || $request->filled('prodi'),
+            'disaring' => $request->filled('search') || $request->filled('prodi') || $request->filled('perlu'),
         ]);
     }
 

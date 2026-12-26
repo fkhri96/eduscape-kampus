@@ -18,7 +18,7 @@ class DashboardController extends Controller
                     'Manajemen pengguna',
                     'Fakultas dan program studi',
                     'Mata kuliah',
-                    'Laporan pembelajaran',
+                    'Laporan akademik',
                 ],
             ],
 

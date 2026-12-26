@@ -10,7 +10,7 @@
             ['Manajemen Pengguna', 'bi-people', 'admin.users.index'],
             ['Fakultas & Prodi', 'bi-building', 'admin.faculties.index'],
             ['Mata Kuliah', 'bi-journal-text', 'admin.courses.index'],
-            ['Laporan Akademik', 'bi-bar-chart', null],
+            ['Laporan Akademik', 'bi-bar-chart', 'admin.reports.index'],
         ]],
         'dosen' => ['Akademik', [
             ['Mata Kuliah Saya', 'bi-journal-text', 'dosen.courses.index'],
@@ -30,6 +30,7 @@
         'Manajemen pengguna' => ['admin.users.index', 'bi-people', 'Buka dan kelola datanya'],
         'Fakultas dan program studi' => ['admin.faculties.index', 'bi-building', 'Buka dan kelola datanya'],
         'Mata kuliah' => ['admin.courses.index', 'bi-journal-text', 'Buka dan kelola datanya'],
+        'Laporan akademik' => ['admin.reports.index', 'bi-bar-chart', 'Lihat, cetak, dan unduh rekapnya'],
         'Mata kuliah yang diampu' => ['dosen.courses.index', 'bi-journal-text', 'Lihat daftar dan pesertanya'],
         'Mata kuliah saya' => ['mahasiswa.courses.index', 'bi-journal-text', 'Lihat daftar dan dosennya'],
     ];

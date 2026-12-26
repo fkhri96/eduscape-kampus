@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\FacultyController;
 use App\Http\Controllers\Admin\StudyProgramController;
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
+use App\Http\Controllers\Admin\ReportController;
 
 // ========================================
 // HALAMAN UTAMA
@@ -96,6 +97,15 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::delete('/courses/{course}/students/{student}', [AdminCourseController::class, 'removeStudent'])
             ->name('courses.students.destroy');
+
+        // ---------------------------------
+        // Laporan Akademik
+        // ---------------------------------
+        Route::get('/reports', [ReportController::class, 'index'])
+            ->name('reports.index');
+
+        Route::get('/reports/export', [ReportController::class, 'export'])
+            ->name('reports.export');
 
     });
 

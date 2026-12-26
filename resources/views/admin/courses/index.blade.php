@@ -17,7 +17,7 @@
     <div class="garis-kop mb-4"></div>
 
     @if ($courses->isNotEmpty() || $disaring)
-        <form action="{{ route('admin.courses.index') }}" method="GET" class="saringan mb-4" role="search">
+        <form action="{{ route('admin.courses.index') }}" method="GET" class="saringan saringan-3 mb-4" role="search">
             <div>
                 <label for="search" class="form-label fw-semibold">Cari</label>
                 <input type="search" id="search" name="search" class="form-control" value="{{ request('search') }}"
@@ -30,6 +30,14 @@
                     @foreach ($studyPrograms as $prodi)
                         <option value="{{ $prodi->id }}" @selected(request('prodi') == $prodi->id)>{{ $prodi->degree }} {{ $prodi->name }}</option>
                     @endforeach
+                </select>
+            </div>
+            <div>
+                <label for="perlu" class="form-label fw-semibold">Kelengkapan</label>
+                <select id="perlu" name="perlu" class="form-select">
+                    <option value="">Semua</option>
+                    <option value="dosen" @selected(request('perlu') === 'dosen')>Belum ada dosen</option>
+                    <option value="peserta" @selected(request('perlu') === 'peserta')>Belum ada peserta</option>
                 </select>
             </div>
             <div class="d-flex gap-2">
@@ -45,7 +53,7 @@
         <div class="bg-white border rounded-3 p-4 p-md-5">
             @if ($disaring)
                 <h2 class="h5 fw-bold">Tidak ada yang cocok</h2>
-                <p class="text-body-secondary mb-0">Coba kata kunci atau program studi lain, atau tekan <strong>Tampilkan semua</strong>.</p>
+                <p class="text-body-secondary mb-0">Coba kata kunci atau saringan lain, atau tekan <strong>Tampilkan semua</strong>.</p>
             @else
                 <h2 class="h5 fw-bold">Belum ada mata kuliah</h2>
                 <p class="text-body-secondary mb-0">
