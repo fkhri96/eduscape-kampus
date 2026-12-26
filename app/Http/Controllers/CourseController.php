@@ -13,19 +13,17 @@ class CourseController extends Controller
     {
         $courses = $request->user()->taughtCourses()
             ->with('studyProgram')
-            ->withCount('students')
+            ->withCount(['students', 'materials'])
             ->orderBy('semester')->orderBy('name')
             ->get();
 
         return view('courses.taught', compact('courses'));
     }
 
-    // Daftar peserta, hanya untuk dosen pengampunya
-    public function participants(Request $request, Course $course)
+    // Daftar peserta, hanya untuk dosen pengampunya (diperiksa di rute)
+    public function participants(Course $course)
     {
-        abort_unless($course->lecturer_id === $request->user()->id, 403, 'Kamu bukan pengampu mata kuliah ini.');
-
-        $course->load(['studyProgram', 'students' => fn ($query) => $query->orderBy('name')]);
+        $course->load(['studyProgram', 'students' => fn ($query) => $query->orderBy('name')])->loadCount('materials');
 
         return view('courses.participants', compact('course'));
     }
@@ -35,6 +33,7 @@ class CourseController extends Controller
     {
         $courses = $request->user()->enrolledCourses()
             ->with(['studyProgram', 'lecturer'])
+            ->withCount('materials')
             ->orderBy('semester')->orderBy('name')
             ->get();
 

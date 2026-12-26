@@ -208,7 +208,7 @@
                 <li class="siap" data-muncul style="--urut: 2">
                     <i class="bi bi-journal-text" aria-hidden="true"></i>
                     <h3>Mata Kuliah</h3>
-                    <p>Mata kuliah yang diampu dosen dan diikuti mahasiswa.</p>
+                    <p>Mata kuliah yang diampu dosen dan diikuti mahasiswa, lengkap dengan materinya.</p>
                     <span class="label-status">Tersedia</span>
                 </li>
                 <li data-muncul style="--urut: 3">

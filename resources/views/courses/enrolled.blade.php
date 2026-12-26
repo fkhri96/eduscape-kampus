@@ -17,12 +17,15 @@
                     <div class="kartu-atas">
                         <i class="ubin bi bi-journal-text" aria-hidden="true"></i>
                         <div>
-                            <h2>{{ $course->name }}</h2>
+                            <h2><a href="{{ route('mahasiswa.courses.show', $course) }}" class="stretched-link">{{ $course->name }}</a></h2>
                             <p>{{ $course->code }}, {{ $course->studyProgram->degree }} {{ $course->studyProgram->name }}</p>
                             <p>{{ $course->credits }} SKS, semester {{ $course->semester }}</p>
                         </div>
                     </div>
-                    <div class="kartu-kaki">{{ $course->lecturer ? 'Dosen: '.$course->lecturer->name : 'Dosen belum ditentukan' }}</div>
+                    <div class="kartu-kaki">
+                        <span>{{ $course->lecturer ? 'Dosen: '.$course->lecturer->name : 'Dosen belum ditentukan' }}</span>
+                        <span>{{ $course->materials_count ? $course->materials_count.' materi' : 'Belum ada materi' }}</span>
+                    </div>
                 </li>
             @endforeach
         </ul>

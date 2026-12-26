@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\FacultyController;
 use App\Http\Controllers\Admin\StudyProgramController;
@@ -39,6 +40,10 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+
+    // Dosen pengampu dan mahasiswa peserta memakai alamat file yang sama. Aksesnya diperiksa di controller.
+    Route::get('/materi/{material}/file', [MaterialController::class, 'file'])
+        ->name('materials.file');
 
 });
 
@@ -121,7 +126,25 @@ Route::middleware(['auth', 'role:dosen'])
             ->name('courses.index');
 
         Route::get('/mata-kuliah/{course}', [CourseController::class, 'participants'])
+            ->middleware('can:teach,course')
             ->name('courses.show');
+
+        Route::get('/materi', [MaterialController::class, 'courses'])
+            ->name('materials.index');
+
+        // Materi per mata kuliah, hanya untuk pengampunya
+        Route::prefix('/mata-kuliah/{course}/materi')
+            ->name('courses.materials.')
+            ->middleware('can:teach,course')
+            ->scopeBindings()
+            ->group(function () {
+                Route::get('/', [MaterialController::class, 'index'])->name('index');
+                Route::get('/create', [MaterialController::class, 'create'])->name('create');
+                Route::post('/', [MaterialController::class, 'store'])->name('store');
+                Route::get('/{material}/edit', [MaterialController::class, 'edit'])->name('edit');
+                Route::put('/{material}', [MaterialController::class, 'update'])->name('update');
+                Route::delete('/{material}', [MaterialController::class, 'destroy'])->name('destroy');
+            });
 
     });
 
@@ -135,5 +158,12 @@ Route::middleware(['auth', 'role:mahasiswa'])
 
         Route::get('/mata-kuliah', [CourseController::class, 'enrolled'])
             ->name('courses.index');
+
+        Route::get('/mata-kuliah/{course}', [MaterialController::class, 'forStudent'])
+            ->middleware('can:attend,course')
+            ->name('courses.show');
+
+        Route::get('/materi', [MaterialController::class, 'latest'])
+            ->name('materials.index');
 
     });

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Course extends Model
 {
@@ -16,6 +17,12 @@ class Course extends Model
     public const MAX_SEMESTER = 8;
 
     protected $fillable = ['study_program_id', 'lecturer_id', 'code', 'name', 'credits', 'semester'];
+
+    // Materi dihapus satu per satu supaya filenya ikut terhapus, tidak hanya barisnya di database
+    protected static function booted(): void
+    {
+        static::deleting(fn (Course $course) => $course->materials->each->delete());
+    }
 
     public function studyProgram(): BelongsTo
     {
@@ -32,5 +39,10 @@ class Course extends Model
     public function students(): BelongsToMany
     {
         return $this->belongsToMany(User::class)->withTimestamps();
+    }
+
+    public function materials(): HasMany
+    {
+        return $this->hasMany(Material::class);
     }
 }

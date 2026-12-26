@@ -8,6 +8,7 @@
               :kembali="route('dosen.courses.index')" labelKembali="Mata Kuliah Saya" />
 
     @include('courses._info')
+    @include('courses._tab')
 
     <section class="panel" aria-labelledby="judul-peserta">
         <div class="panel-kepala"><h2 id="judul-peserta">Peserta</h2></div>

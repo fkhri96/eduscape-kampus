@@ -15,7 +15,7 @@ class CourseController extends Controller
     public function index(Request $request)
     {
         $courses = Course::with(['studyProgram', 'lecturer'])
-            ->withCount('students')
+            ->withCount(['students', 'materials'])
             ->when($request->filled('search'), function ($query) use ($request) {
                 $search = $request->string('search');
                 $query->where(fn ($q) => $q->where('name', 'like', "%{$search}%")
@@ -95,7 +95,7 @@ class CourseController extends Controller
                          ->with('success', 'Mata kuliah berhasil diperbarui.');
     }
 
-    // Menghapus mata kuliah beserta daftar pesertanya
+    // Menghapus mata kuliah beserta daftar peserta dan materinya
     public function destroy(Course $course)
     {
         $course->delete();

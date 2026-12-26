@@ -56,7 +56,7 @@ class FacultyController extends Controller
                          ->with('success', 'Fakultas berhasil diperbarui.');
     }
 
-    // Menghapus fakultas (prodi di dalamnya ikut terhapus oleh database)
+    // Menghapus fakultas beserta prodi dan mata kuliah di dalamnya
     public function destroy(Faculty $faculty)
     {
         $faculty->delete();

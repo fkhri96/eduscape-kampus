@@ -11,10 +11,12 @@
                 ['Laporan', 'bi-bar-chart', 'admin.reports.index', ['admin.reports.*']],
             ],
             'dosen' => [
-                ['Mata Kuliah', 'bi-journal-text', 'dosen.courses.index', ['dosen.courses.*']],
+                ['Mata Kuliah', 'bi-journal-text', 'dosen.courses.index', ['dosen.courses.index', 'dosen.courses.show']],
+                ['Materi', 'bi-folder2-open', 'dosen.materials.index', ['dosen.materials.*', 'dosen.courses.materials.*']],
             ],
             default => [
                 ['Mata Kuliah', 'bi-journal-text', 'mahasiswa.courses.index', ['mahasiswa.courses.*']],
+                ['Materi', 'bi-folder2-open', 'mahasiswa.materials.index', ['mahasiswa.materials.*']],
             ],
         },
     ];

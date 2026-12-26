@@ -4,7 +4,7 @@
 
 @section('isi')
 <main class="halaman">
-    <x-kepala judul="Mata Kuliah Saya" keterangan="Mata kuliah yang kamu ampu. Buka salah satu untuk melihat pesertanya." />
+    <x-kepala judul="Mata Kuliah Saya" keterangan="Mata kuliah yang kamu ampu. Buka salah satu untuk melihat peserta dan materinya." />
 
     @if ($courses->isEmpty())
         <x-kosong judul="Belum ada mata kuliah" ikon="bi-journal-text">
@@ -22,7 +22,10 @@
                             <p>{{ $course->credits }} SKS, semester {{ $course->semester }}</p>
                         </div>
                     </div>
-                    <div class="kartu-kaki">{{ $course->students_count ? $course->students_count.' peserta' : 'Belum ada peserta' }}</div>
+                    <div class="kartu-kaki">
+                        <span>{{ $course->students_count ? $course->students_count.' peserta' : 'Belum ada peserta' }}</span>
+                        <span>{{ $course->materials_count ? $course->materials_count.' materi' : 'Belum ada materi' }}</span>
+                    </div>
                 </li>
             @endforeach
         </ul>

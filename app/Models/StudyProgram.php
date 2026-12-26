@@ -15,6 +15,12 @@ class StudyProgram extends Model
 
     protected $fillable = ['faculty_id', 'name', 'code', 'degree'];
 
+    // Lewat model, bukan langsung oleh database, supaya file materi di dalamnya ikut terhapus
+    protected static function booted(): void
+    {
+        static::deleting(fn (StudyProgram $studyProgram) => $studyProgram->courses->each->delete());
+    }
+
     // Relasi Inverse One-to-Many: Program Studi milik satu Fakultas
     public function faculty(): BelongsTo
     {

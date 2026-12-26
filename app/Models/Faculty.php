@@ -12,6 +12,12 @@ class Faculty extends Model
 
     protected $fillable = ['name', 'code', 'description'];
 
+    // Lewat model, bukan langsung oleh database, supaya file materi di dalamnya ikut terhapus
+    protected static function booted(): void
+    {
+        static::deleting(fn (Faculty $faculty) => $faculty->studyPrograms->each->delete());
+    }
+
     // Relasi One-to-Many: Satu Fakultas memiliki banyak Program Studi
     public function studyPrograms(): HasMany
     {
