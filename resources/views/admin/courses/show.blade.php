@@ -68,13 +68,18 @@
                         <fieldset>
                             <legend class="visually-hidden">Pilih mahasiswa</legend>
                             <div class="pilih-orang" id="pilihan">
-                                @foreach ($available as $student)
-                                    <label>
-                                        <input type="checkbox" class="form-check-input" name="students[]" value="{{ $student->id }}"
-                                               @checked(in_array($student->id, old('students', [])))>
-                                        <span class="text-break">{{ $student->name }}
-                                            <small class="d-block text-body-secondary">{{ $student->nim ?? $student->email }}{{ $student->studyProgram ? ', ' . $student->studyProgram->name : '' }}</small></span>
-                                    </label>
+                                @foreach ($available as $namaProdi => $daftar)
+                                    <fieldset data-prodi="{{ $namaProdi }}">
+                                        <legend>{{ $namaProdi }} <span>{{ $daftar->count() }} mahasiswa</span></legend>
+                                        @foreach ($daftar as $student)
+                                            <label>
+                                                <input type="checkbox" class="form-check-input" name="students[]" value="{{ $student->id }}"
+                                                       @checked(in_array($student->id, old('students', [])))>
+                                                <span class="text-break">{{ $student->name }}
+                                                    <small class="d-block text-body-secondary">{{ $student->nim ?? $student->email }}</small></span>
+                                            </label>
+                                        @endforeach
+                                    </fieldset>
                                 @endforeach
                             </div>
                             <p class="text-body-secondary small mb-0 mt-2" id="kosong" hidden>Tidak ada mahasiswa yang cocok.</p>
@@ -98,7 +103,11 @@
         document.getElementById('kolom-cari').hidden = false;
         cari.addEventListener('input', () => {
             const kata = cari.value.trim().toLowerCase();
-            pilihan.forEach((baris) => { baris.hidden = !baris.textContent.toLowerCase().includes(kata); });
+            pilihan.forEach((baris) => {
+                const isi = `${baris.textContent} ${baris.closest('[data-prodi]').dataset.prodi}`;
+                baris.hidden = !isi.toLowerCase().includes(kata);
+            });
+            document.querySelectorAll('[data-prodi]').forEach((prodi) => { prodi.hidden = !prodi.querySelector('label:not([hidden])'); });
             document.getElementById('kosong').hidden = pilihan.some((baris) => !baris.hidden);
         });
         // Enter di kolom cari jangan sampai mengirim formulir

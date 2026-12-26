@@ -19,12 +19,28 @@ class UserController extends Controller
             fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%")->orWhere('nim', 'like', "%{$search}%")
         ));
 
+        // Mahasiswa dipisah per program studi. "kosong" berarti prodinya belum diisi.
+        $students = $request->input('role') === 'mahasiswa';
+        $prodi = $students ? (string) $request->input('prodi') : '';
+
         return view('admin.users.index', [
             'users' => $found()->with('studyProgram')
                 ->when($request->filled('role'), fn ($query) => $query->where('role', $request->role))
+                ->when($prodi === 'kosong', fn ($query) => $query->whereNull('study_program_id'))
+                ->when($prodi !== '' && $prodi !== 'kosong', fn ($query) => $query->where('study_program_id', (int) $prodi))
+                ->when($students, fn ($query) => $query
+                    ->orderByRaw('study_program_id is null')
+                    ->orderBy(StudyProgram::select('name')->whereColumn('study_programs.id', 'users.study_program_id'))
+                    ->orderBy('study_program_id')->orderBy('name'))
                 ->latest()->latest('id')
-                ->paginate(10)
+                // Satu prodi cukup dilihat di satu halaman
+                ->paginate($prodi !== '' ? 50 : 10)
                 ->withQueryString(),
+            'prodi' => $prodi,
+            'programs' => $students ? $this->studyPrograms() : collect(),
+            'programTotals' => $students
+                ? $found()->where('role', 'mahasiswa')->selectRaw('study_program_id, count(*) as total')->groupBy('study_program_id')->pluck('total', 'study_program_id')
+                : collect(),
             // Jumlah di tiap tab mengikuti kata pencarian
             'totals' => $found()->selectRaw('role, count(*) as total')->groupBy('role')->pluck('total', 'role'),
             'search' => $search,

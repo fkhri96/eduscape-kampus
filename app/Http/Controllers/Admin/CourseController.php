@@ -71,9 +71,11 @@ class CourseController extends Controller
         $available = User::with('studyProgram')->where('role', 'mahasiswa')
             ->where('is_active', true)
             ->whereNotIn('id', $course->students->modelKeys())
-            ->orderByRaw('case when study_program_id = ? then 0 else 1 end', [$course->study_program_id])
+            ->orderByRaw('case when study_program_id = ? then 0 when study_program_id is null then 2 else 1 end', [$course->study_program_id])
+            ->orderBy('study_program_id')
             ->orderBy('name')
-            ->get();
+            ->get()
+            ->groupBy(fn (User $student) => $student->studyProgram ? $student->studyProgram->degree . ' ' . $student->studyProgram->name : 'Belum ada prodi');
 
         return view('admin.courses.show', compact('course', 'available'));
     }

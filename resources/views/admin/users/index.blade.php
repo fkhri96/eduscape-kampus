@@ -28,12 +28,27 @@
             <form action="{{ route('admin.users.index') }}" method="GET" class="cari" role="search">
                 @if ($peran)
                     <input type="hidden" name="role" value="{{ $peran }}">
+                    @if ($prodi !== '') <input type="hidden" name="prodi" value="{{ $prodi }}"> @endif
                 @endif
                 <i class="bi bi-search" aria-hidden="true"></i>
                 <input type="search" name="search" class="form-control" value="{{ $search }}" placeholder="Nama, email, atau NIM" aria-label="Cari nama, email, atau NIM">
                 <button type="submit" class="btn btn-primary">Cari</button>
             </form>
         </div>
+
+        @if ($programTotals->isNotEmpty())
+            <nav class="tab tab-prodi" aria-label="Saring menurut program studi">
+                <a href="{{ route('admin.users.index', array_filter(['role' => 'mahasiswa', 'search' => $search])) }}" @if ($prodi === '') aria-current="page" @endif>Semua prodi</a>
+                @foreach ($programs->filter(fn ($program) => $programTotals->has($program->id)) as $program)
+                    <a href="{{ route('admin.users.index', array_filter(['role' => 'mahasiswa', 'prodi' => $program->id, 'search' => $search])) }}"
+                       @if ($prodi === (string) $program->id) aria-current="page" @endif>{{ $program->name }}{{ $program->degree === 'S1' ? '' : ' ' . $program->degree }} <span>{{ $programTotals[$program->id] }}</span></a>
+                @endforeach
+                @if ($programTotals->has(''))
+                    <a href="{{ route('admin.users.index', array_filter(['role' => 'mahasiswa', 'prodi' => 'kosong', 'search' => $search])) }}"
+                       @if ($prodi === 'kosong') aria-current="page" @endif>Belum ada prodi <span>{{ $programTotals[''] }}</span></a>
+                @endif
+            </nav>
+        @endif
 
         @if ($users->isEmpty())
             <x-kosong judul="Tidak ada yang cocok" ikon="bi-search" class="border-0">
@@ -52,6 +67,10 @@
                 </thead>
                 <tbody>
                     @foreach ($users as $user)
+                        {{-- Judul prodi di atas mahasiswa pertamanya --}}
+                        @if ($programTotals->isNotEmpty() && ($loop->first || $users[$loop->index - 1]->study_program_id !== $user->study_program_id))
+                            <tr class="baris-prodi"><th colspan="4" scope="colgroup">{{ $user->studyProgram ? $user->studyProgram->degree . ' ' . $user->studyProgram->name : 'Belum ada prodi' }}</th></tr>
+                        @endif
                         <tr>
                             <td>
                                 <div class="nama-data">
