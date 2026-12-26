@@ -27,7 +27,7 @@
                                 <x-avatar :nama="$student->name" />
                                 <div class="teks">{{ $student->name }}<small>{{ $student->nim ?? $student->email }}</small></div>
                                 <form action="{{ route('admin.courses.students.destroy', [$course, $student]) }}" method="POST"
-                                      data-konfirmasi="{{ $student->name }} tidak lagi terdaftar di {{ $course->name }}. Akunnya tetap ada."
+                                      data-konfirmasi="{{ $student->name }} tidak lagi terdaftar di {{ $course->name }} dan nilainya di sini ikut terhapus. Akunnya tetap ada."
                                       data-judul="Keluarkan peserta ini?" data-tombol="Ya, keluarkan" data-simbol="bi-person-dash" data-bahaya>
                                     @csrf
                                     @method('DELETE')

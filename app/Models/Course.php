@@ -38,7 +38,8 @@ class Course extends Model
     // Mahasiswa peserta
     public function students(): BelongsToMany
     {
-        return $this->belongsToMany(User::class)->withTimestamps();
+        return $this->belongsToMany(User::class)
+            ->using(Enrollment::class)->withPivot(Enrollment::SCORES)->withTimestamps();
     }
 
     public function materials(): HasMany

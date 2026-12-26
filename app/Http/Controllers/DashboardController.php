@@ -24,7 +24,7 @@ class DashboardController extends Controller
                     ['Mata kuliah yang diampu', 'bi-journal-text', 'dosen.courses.index', 'Lihat daftar dan pesertanya'],
                     ['Materi pembelajaran', 'bi-folder2-open', 'dosen.materials.index', 'Unggah dan atur per pertemuan'],
                     ['Tugas dan kuis'],
-                    ['Penilaian mahasiswa'],
+                    ['Penilaian mahasiswa', 'bi-clipboard-check', 'dosen.grades.index', 'Isi nilai tugas, UTS, dan UAS'],
                 ],
             ]),
             'mahasiswa' => view('dashboard.index', [
@@ -34,7 +34,7 @@ class DashboardController extends Controller
                     ['Mata kuliah saya', 'bi-journal-text', 'mahasiswa.courses.index', 'Lihat daftar dan dosennya'],
                     ['Materi belajar', 'bi-folder2-open', 'mahasiswa.materials.index', 'Buka materi dari dosenmu'],
                     ['Tugas dan kuis'],
-                    ['Nilai dan progres belajar'],
+                    ['Nilai', 'bi-clipboard-check', 'mahasiswa.grades.index', 'Lihat nilai tiap mata kuliah'],
                 ],
             ]),
             default => abort(403, 'Role tidak dikenali.'),

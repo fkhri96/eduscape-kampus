@@ -13,7 +13,7 @@
 @section('content')
 <div class="halaman-login">
     <section class="login-cerita" aria-label="Tentang EduSpace Campus">
-        <a href="{{ route('beranda') }}" class="login-merek"><span aria-hidden="true">ES</span>EduSpace Campus</a>
+        <a href="{{ route('beranda') }}" class="login-merek"><x-logo ukuran="60" />EduSpace Campus</a>
         <p class="login-slogan">Belajar lebih mudah, <em>raih masa depan.</em></p>
         <p>Satu tempat untuk data akademik {{ config('kampus.nama') }}.</p>
         <div class="login-bawah">

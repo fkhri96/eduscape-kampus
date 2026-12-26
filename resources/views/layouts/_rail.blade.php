@@ -13,17 +13,19 @@
             'dosen' => [
                 ['Mata Kuliah', 'bi-journal-text', 'dosen.courses.index', ['dosen.courses.index', 'dosen.courses.show']],
                 ['Materi', 'bi-folder2-open', 'dosen.materials.index', ['dosen.materials.*', 'dosen.courses.materials.*']],
+                ['Penilaian', 'bi-clipboard-check', 'dosen.grades.index', ['dosen.grades.*', 'dosen.courses.grades.*']],
             ],
             default => [
                 ['Mata Kuliah', 'bi-journal-text', 'mahasiswa.courses.index', ['mahasiswa.courses.*']],
                 ['Materi', 'bi-folder2-open', 'mahasiswa.materials.index', ['mahasiswa.materials.*']],
+                ['Nilai', 'bi-clipboard-check', 'mahasiswa.grades.index', ['mahasiswa.grades.*']],
             ],
         },
     ];
 @endphp
 
 <div class="dasbor-atas gelap d-md-none">
-    <a href="{{ route('dashboard') }}" class="brand brand-terang">EduSpace Campus</a>
+    <a href="{{ route('dashboard') }}" class="brand brand-terang"><x-logo ukuran="40" />EduSpace Campus</a>
     <button class="btn btn-garis btn-baris" type="button" data-bs-toggle="offcanvas" data-bs-target="#rail"
             aria-controls="rail">Menu</button>
 </div>
@@ -40,7 +42,7 @@
     <div class="rail-isi">
         <div class="rail-atas">
             <a href="{{ route('beranda') }}" class="rail-tanda">
-                <span class="rail-inisial" aria-hidden="true">ES</span>
+                <x-logo ukuran="46" />
                 <span class="rail-nama rail-merek">EduSpace Campus</span>
             </a>
             <button type="button" class="btn-close btn-close-white d-md-none p-3" data-bs-dismiss="offcanvas"

@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GradeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\Admin\UserController;
@@ -132,6 +133,17 @@ Route::middleware(['auth', 'role:dosen'])
         Route::get('/materi', [MaterialController::class, 'courses'])
             ->name('materials.index');
 
+        Route::get('/penilaian', [GradeController::class, 'courses'])
+            ->name('grades.index');
+
+        Route::prefix('/mata-kuliah/{course}/penilaian')
+            ->name('courses.grades.')
+            ->middleware('can:teach,course')
+            ->group(function () {
+                Route::get('/', [GradeController::class, 'edit'])->name('edit');
+                Route::put('/', [GradeController::class, 'update'])->name('update');
+            });
+
         // Materi per mata kuliah, hanya untuk pengampunya
         Route::prefix('/mata-kuliah/{course}/materi')
             ->name('courses.materials.')
@@ -165,5 +177,8 @@ Route::middleware(['auth', 'role:mahasiswa'])
 
         Route::get('/materi', [MaterialController::class, 'latest'])
             ->name('materials.index');
+
+        Route::get('/nilai', [GradeController::class, 'mine'])
+            ->name('grades.index');
 
     });

@@ -44,6 +44,7 @@ class User extends Authenticatable
     // Mata kuliah yang diikuti (mahasiswa)
     public function enrolledCourses(): BelongsToMany
     {
-        return $this->belongsToMany(Course::class)->withTimestamps();
+        return $this->belongsToMany(Course::class)
+            ->using(Enrollment::class)->withPivot(Enrollment::SCORES)->withTimestamps();
     }
 }

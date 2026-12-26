@@ -14,6 +14,7 @@
 
     {{-- Kepala surat, hanya muncul di kertas --}}
     <div class="kop-cetak">
+        <x-logo ukuran="56" />
         <p class="fw-bold mb-0">{{ config('kampus.nama') }}</p>
         <p class="mb-0">{{ config('kampus.alamat') }}</p>
     </div>

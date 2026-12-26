@@ -22,7 +22,7 @@
 
     <nav class="navbar navbar-expand-lg navbar-kampus" aria-label="Navigasi utama">
         <div class="container">
-            <a href="{{ route('beranda') }}" class="brand">EduSpace Campus</a>
+            <a href="{{ route('beranda') }}" class="brand"><x-logo ukuran="52" />EduSpace Campus</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                     aria-controls="menu" aria-expanded="false">Menu</button>
             <div class="collapse navbar-collapse justify-content-end" id="menu">
@@ -258,7 +258,7 @@
     <div class="container">
         <div class="kolom">
             <div>
-                <a href="{{ route('beranda') }}" class="brand brand-terang">EduSpace Campus</a>
+                <a href="{{ route('beranda') }}" class="brand brand-terang"><x-logo ukuran="52" />EduSpace Campus</a>
                 <p class="mt-3 mb-0">Platform pembelajaran digital kampus<br>untuk admin, dosen, dan mahasiswa.</p>
                 <ul class="medsos">
                     @foreach (config('kampus.medsos') as $akun)
