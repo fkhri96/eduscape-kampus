@@ -20,27 +20,7 @@
 
     {{-- Halaman yang menampilkan notifikasi sendiri mengosongkan section ini --}}
     @section('flash')
-        @if (session('success') || session('error'))
-            <div class="container pt-3">
-                @if (session('success'))
-                    <div class="alert alert-success alert-dismissible fade show mb-0"
-                         role="alert" data-pesan="success" data-toast>
-                        <strong>Berhasil!</strong> <span data-teks>{{ session('success') }}</span>
-                        <button type="button" class="btn-close" aria-label="Tutup"
-                                data-bs-dismiss="alert"></button>
-                    </div>
-                @endif
-
-                @if (session('error'))
-                    <div class="alert alert-danger alert-dismissible fade show mb-0"
-                         role="alert" data-pesan="error">
-                        <strong>Gagal!</strong> <span data-teks>{{ session('error') }}</span>
-                        <button type="button" class="btn-close" aria-label="Tutup"
-                                data-bs-dismiss="alert"></button>
-                    </div>
-                @endif
-            </div>
-        @endif
+        @include('layouts._flash')
     @show
 
     @yield('content')

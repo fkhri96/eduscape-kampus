@@ -1,20 +1,22 @@
 // Pop-up SweetAlert2 untuk seluruh halaman. Diatur lewat atribut di HTML:
 //   data-pesan="success|error"   pesan dari server, dimunculkan saat halaman dibuka
 //   data-konfirmasi="..."        form yang harus dikonfirmasi dulu (hapus, keluar)
+//   data-bahaya                  konfirmasi untuk hal yang tidak bisa dibatalkan, tombolnya merah
+//   data-simbol="bi-..."         ikon konfirmasi, bawaannya tempat sampah atau pintu keluar
 //   data-memuat="..."            form yang menampilkan pop-up tunggu saat dikirim
 // Kalau SweetAlert2 gagal dimuat, pesan biasa di halaman dan confirm() bawaan browser tetap dipakai.
 (() => {
     const adaSwal = typeof Swal !== 'undefined';
-    const warna = { success: '#1E5A41', question: '#1E5A41', warning: '#D99E32', error: '#B3261E' };
+    const warna = { success: '#1E5A41', error: '#B3261E' };
     const popup = adaSwal && Swal.mixin({
         heightAuto: false,
         buttonsStyling: false,
         customClass: { confirmButton: 'btn btn-primary', cancelButton: 'btn btn-outline-secondary' },
     });
 
-    document.addEventListener('submit', async (event) => {
+    document.addEventListener('submit', (event) => {
         const form = event.target;
-        const { konfirmasi, judul, tombol, ikon, bahaya, memuat } = form.dataset;
+        const { konfirmasi, judul, tombol, simbol, bahaya, memuat } = form.dataset;
 
         if (konfirmasi) {
             event.preventDefault();
@@ -22,9 +24,10 @@
                 if (confirm(konfirmasi)) form.submit();
                 return;
             }
-            const { isConfirmed } = await popup.fire({
-                icon: ikon || 'warning',
-                iconColor: warna[ikon || 'warning'],
+            const berbahaya = bahaya !== undefined;
+            popup.fire({
+                icon: berbahaya ? 'warning' : 'question',
+                iconHtml: `<i class="bi ${simbol || (berbahaya ? 'bi-trash3' : 'bi-box-arrow-right')}"></i>`,
                 title: judul,
                 text: konfirmasi,
                 showCancelButton: true,
@@ -33,11 +36,18 @@
                 confirmButtonText: tombol,
                 cancelButtonText: 'Batal',
                 customClass: {
-                    confirmButton: bahaya === undefined ? 'btn btn-primary' : 'btn btn-danger',
+                    icon: berbahaya ? 'ikon-tanya ikon-bahaya' : 'ikon-tanya',
+                    confirmButton: berbahaya ? 'btn btn-danger' : 'btn btn-primary',
                     cancelButton: 'btn btn-outline-secondary',
                 },
+                // Pop-up tetap terbuka dengan tanda tunggu sampai halaman berikutnya muncul
+                showLoaderOnConfirm: true,
+                allowOutsideClick: () => !Swal.isLoading(),
+                preConfirm: () => {
+                    form.submit();
+                    return new Promise(() => {});
+                },
             });
-            if (isConfirmed) form.submit();
             return;
         }
 

@@ -12,16 +12,22 @@
 
 @section('content')
 <div class="halaman-login">
-    <aside class="login-kampus gelap">
-        <a href="{{ route('beranda') }}" class="brand brand-terang">EduSpace Campus</a>
-        <p class="serif login-slogan">Belajar Lebih Mudah, Raih <em>Masa Depan</em></p>
-        @if ($adaFoto)
-            <div class="login-lengkung">
-                <img src="{{ asset('images/beranda/login.jpg') }}" alt="Bangunan beratap joglo di {{ config('kampus.nama') }}"
+    <section class="login-cerita" aria-label="Tentang EduSpace Campus">
+        <a href="{{ route('beranda') }}" class="login-merek"><span aria-hidden="true">ES</span>EduSpace Campus</a>
+        <p class="login-slogan">Belajar lebih mudah, <em>raih masa depan.</em></p>
+        <p>Satu tempat untuk data akademik {{ config('kampus.nama') }}.</p>
+        <div class="login-bawah">
+            <ul class="login-fitur">
+                <li><i class="bi bi-journal-text" aria-hidden="true"></i><div><strong>Mata kuliah</strong><small>Dosen melihat pesertanya, mahasiswa melihat dosennya.</small></div></li>
+                <li><i class="bi bi-building" aria-hidden="true"></i><div><strong>Fakultas dan prodi</strong><small>Diatur admin di satu tempat.</small></div></li>
+                <li><i class="bi bi-bar-chart" aria-hidden="true"></i><div><strong>Laporan akademik</strong><small>Rekap SKS yang bisa dicetak dan dibuka di Excel.</small></div></li>
+            </ul>
+            @if ($adaFoto)
+                <img src="{{ asset('images/beranda/login.jpg') }}" class="login-lengkung" alt="Bangunan beratap joglo di {{ config('kampus.nama') }}"
                      width="1000" height="1029" fetchpriority="high">
-            </div>
-        @endif
-    </aside>
+            @endif
+        </div>
+    </section>
 
     <main class="login-formulir">
         <a href="{{ route('beranda') }}" class="login-kembali"><i class="bi bi-arrow-left" aria-hidden="true"></i>Kembali ke beranda</a>
@@ -46,7 +52,7 @@
                     <div class="kolom">
                         <i class="bi bi-envelope" aria-hidden="true"></i>
                         <input type="email" id="email" name="email" class="form-control"
-                               placeholder="Email yang didaftarkan admin" value="{{ old('email') }}"
+                               placeholder="Email akunmu" value="{{ old('email') }}"
                                autocomplete="username" required autofocus
                                @if ($errors->any()) aria-invalid="true" aria-describedby="pesan-gagal" @endif>
                     </div>

@@ -10,59 +10,36 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    // Menampilkan daftar pengguna dengan fitur pencarian & filter role
+    // Menampilkan daftar pengguna dengan pencarian dan tab per peran
     public function index(Request $request)
     {
-        $query = User::query();
+        $search = trim((string) $request->input('search'));
+        $found = fn () => User::when($search !== '', fn ($query) => $query->where(
+            fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%")
+        ));
 
-        // 1. Logika Pencarian berdasarkan Nama atau Email
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%");
-            });
-        }
-
-        // 2. Logika Filter Berdasarkan Role
-        if ($request->filled('role')) {
-            $query->where('role', $request->role);
-        }
-
-        // Ambil data dengan pagination dan pertahankan query string saat pindah halaman
-        $users = $query->latest()->paginate(10)->withQueryString();
-
-        return view('admin.users.index', compact('users'));
+        return view('admin.users.index', [
+            'users' => $found()
+                ->when($request->filled('role'), fn ($query) => $query->where('role', $request->role))
+                ->latest()->latest('id')
+                ->paginate(10)
+                ->withQueryString(),
+            // Jumlah di tiap tab mengikuti kata pencarian
+            'totals' => $found()->selectRaw('role, count(*) as total')->groupBy('role')->pluck('total', 'role'),
+            'search' => $search,
+        ]);
     }
 
     // Menampilkan form tambah pengguna
     public function create()
     {
-        return view('admin.users.create');
+        return view('admin.users.create', ['user' => new User()]);
     }
 
     // Menyimpan pengguna baru
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => [
-                'required',
-                'email',
-                'max:255',
-                'unique:users,email'
-            ],
-            'role' => [
-                'required',
-                Rule::in(['admin', 'dosen', 'mahasiswa'])
-            ],
-            'password' => [
-                'required',
-                'string',
-                'min:8',
-                'confirmed'
-            ],
-        ]);
+        $data = $this->validateUser($request);
 
         $data['password'] = Hash::make($data['password']);
         $data['is_active'] = true;
@@ -83,25 +60,7 @@ class UserController extends Controller
     // Memperbarui data pengguna
     public function update(Request $request, User $user)
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => [
-                'required',
-                'email',
-                'max:255',
-                Rule::unique('users', 'email')->ignore($user->id),
-            ],
-            'role' => [
-                'required',
-                Rule::in(['admin', 'dosen', 'mahasiswa']),
-            ],
-            'password' => [
-                'nullable',
-                'string',
-                'min:8',
-                'confirmed',
-            ],
-        ]);
+        $data = $this->validateUser($request, $user);
 
         $user->name = $data['name'];
         $user->email = $data['email'];
@@ -133,5 +92,29 @@ class UserController extends Controller
         return redirect()
             ->route('admin.users.index')
             ->with('success', 'Data pengguna berhasil dihapus!');
+    }
+
+    private function validateUser(Request $request, ?User $user = null): array
+    {
+        return $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user)],
+            'role' => ['required', Rule::in(array_keys(User::ROLES))],
+            // Saat edit, password kosong berarti tidak diganti
+            'password' => [$user ? 'nullable' : 'required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'required' => ':attribute wajib diisi.',
+            'max' => ':attribute maksimal :max karakter.',
+            'email.email' => 'Tulis email yang lengkap, misalnya nama@kampus.ac.id.',
+            'email.unique' => 'Email ini sudah dipakai akun lain.',
+            'role.required' => 'Pilih peran pengguna.',
+            'role.in' => 'Pilih peran dari daftar.',
+            'password.min' => 'Password minimal :min karakter.',
+            'password.confirmed' => 'Konfirmasi password tidak sama.',
+        ], [
+            'name' => 'Nama lengkap',
+            'email' => 'Email',
+            'password' => 'Password',
+        ]);
     }
 }

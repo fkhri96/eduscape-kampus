@@ -3,17 +3,15 @@
 @section('title', 'Tambah Prodi | EduSpace Campus')
 
 @section('isi')
-<main class="container py-4 py-lg-5" style="max-width: 720px;">
-    <h1 class="h3 fw-bold mb-3">Tambah Program Studi</h1>
-    <div class="garis-kop mb-4"></div>
+<main class="halaman halaman-sempit">
+    <x-kepala judul="Tambah Program Studi" keterangan="Prodi baru langsung bisa dipilih saat membuat mata kuliah."
+              :kembali="$studyProgram->faculty_id ? route('admin.faculties.show', $studyProgram->faculty_id) : route('admin.faculties.index')" labelKembali="Kembali ke fakultas" />
 
-    <form action="{{ route('admin.study-programs.store') }}" method="POST" class="bg-white border rounded-3 p-4">
+    <form action="{{ route('admin.study-programs.store') }}" method="POST" class="panel formulir">
         @include('admin.study-programs._form')
-
-        <div class="d-flex flex-wrap gap-2">
-            <button type="submit" class="btn btn-primary fw-semibold">Simpan Prodi</button>
-            <a href="{{ $studyProgram->faculty_id ? route('admin.faculties.show', $studyProgram->faculty_id) : route('admin.faculties.index') }}"
-               class="btn btn-light border btn-baris">Batal</a>
+        <div class="formulir-kaki">
+            <a href="{{ $studyProgram->faculty_id ? route('admin.faculties.show', $studyProgram->faculty_id) : route('admin.faculties.index') }}" class="btn btn-polos btn-baris">Batal</a>
+            <button type="submit" class="btn btn-primary">Simpan Prodi</button>
         </div>
     </form>
 </main>

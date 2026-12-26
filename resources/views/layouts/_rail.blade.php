@@ -1,4 +1,4 @@
-{{-- Sidebar ikon yang terbuka saat didekati kursor. Di HP jadi menu geser. Isinya hanya halaman yang sudah jadi. --}}
+{{-- Sidebar ikon yang melebar saat didekati kursor dan menggeser isi halaman. Di HP jadi menu geser. Isinya hanya halaman yang sudah jadi. --}}
 @php
     // [nama, ikon, rute tujuan, pola rute yang membuat menu ini aktif]
     $menu = [
@@ -25,6 +25,14 @@
     <button class="btn btn-garis btn-baris" type="button" data-bs-toggle="offcanvas" data-bs-target="#rail"
             aria-controls="rail">Menu</button>
 </div>
+
+{{-- Sesudah menu diklik, kursor masih di atas sidebar. Halaman baru langsung digambar dengan sidebar terbuka supaya isinya tidak bergeser dua kali. --}}
+<script>
+    try {
+        if (sessionStorage.getItem('sidebar')) document.documentElement.classList.add('sidebar-lanjut');
+        sessionStorage.removeItem('sidebar');
+    } catch {}
+</script>
 
 <aside class="rail gelap offcanvas-md offcanvas-start" id="rail" tabindex="-1" aria-label="Menu utama">
     <div class="rail-isi">
@@ -55,8 +63,13 @@
             </ul>
         </nav>
 
+        <div class="rail-profil">
+            <x-avatar :nama="auth()->user()->name" />
+            <span class="rail-nama">{{ auth()->user()->name }}<small>{{ ucfirst(auth()->user()->role) }}</small></span>
+        </div>
+
         <form action="{{ route('logout') }}" method="POST" data-konfirmasi="Kamu perlu login lagi untuk membuka dashboard."
-              data-judul="Keluar dari akun?" data-tombol="Ya, keluar" data-ikon="question">
+              data-judul="Keluar dari akun?" data-tombol="Ya, keluar">
             @csrf
             <button type="submit">
                 <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
@@ -67,8 +80,27 @@
 </aside>
 
 <script>
-    document.getElementById('tombol-sidebar').addEventListener('click', (event) => {
-        const buka = document.getElementById('rail').classList.toggle('rail-buka');
-        event.currentTarget.setAttribute('aria-expanded', buka);
-    });
+    (() => {
+        const rail = document.getElementById('rail');
+        const akar = document.documentElement;
+
+        document.getElementById('tombol-sidebar').addEventListener('click', (event) => {
+            const buka = rail.classList.toggle('rail-buka');
+            event.currentTarget.setAttribute('aria-expanded', buka);
+        });
+
+        // Hanya klik mouse yang perlu diingat. Klik dari keyboard punya detail 0.
+        rail.addEventListener('click', (event) => {
+            if (!event.detail || !event.target.closest('#menu-sidebar a') || !matchMedia('(hover: hover)').matches) return;
+            try { sessionStorage.setItem('sidebar', 'terbuka'); } catch {}
+        });
+
+        const selesai = (event) => {
+            if (event.type === 'pointermove' && rail.contains(event.target)) return;
+            akar.classList.remove('sidebar-lanjut');
+            document.removeEventListener('pointermove', selesai);
+        };
+        document.addEventListener('pointermove', selesai);
+        akar.addEventListener('mouseleave', selesai);
+    })();
 </script>

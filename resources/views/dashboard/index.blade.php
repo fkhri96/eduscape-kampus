@@ -4,17 +4,17 @@
 @section('title', $title . ' | EduSpace Campus')
 
 @section('isi')
-<main class="container py-4 py-lg-5">
+<main class="halaman">
     @include('dashboard._kepala')
 
-    <h2 class="h5 fw-bold mb-3">Akses Cepat</h2>
+    <h2 class="visually-hidden">Akses cepat</h2>
     <ul class="akses">
         @foreach ($features as $feature)
             <li>
                 {{-- Fitur tanpa rute belum dibuat --}}
                 @if (isset($feature[2]))
                     <a href="{{ route($feature[2]) }}">
-                        <i class="bi {{ $feature[1] }}" aria-hidden="true"></i>
+                        <i class="ubin bi {{ $feature[1] }}" aria-hidden="true"></i>
                         <strong>{{ $feature[0] }}</strong>
                         <small>{{ $feature[3] }}</small>
                     </a>
@@ -28,9 +28,9 @@
         @endforeach
     </ul>
 
-    <h2 class="h5 fw-bold mb-3">Informasi Akun</h2>
-    <div class="card p-4">
-        <dl class="row mb-0">
+    <section class="panel" aria-labelledby="judul-akun">
+        <div class="panel-kepala"><h2 id="judul-akun">Informasi akun</h2></div>
+        <dl class="panel-isi row gx-3 mb-0 mx-0 px-3">
             <dt class="col-sm-3 fw-normal text-body-secondary">Nama</dt>
             <dd class="col-sm-9 text-break">{{ $user->name }}</dd>
             <dt class="col-sm-3 fw-normal text-body-secondary">Email</dt>
@@ -38,6 +38,6 @@
             <dt class="col-sm-3 fw-normal text-body-secondary">Peran</dt>
             <dd class="col-sm-9 mb-0">{{ ucfirst($user->role) }}</dd>
         </dl>
-    </div>
+    </section>
 </main>
 @endsection

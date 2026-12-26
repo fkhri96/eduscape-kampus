@@ -8,11 +8,9 @@
 @endphp
 
 @section('isi')
-<main class="container py-4 py-lg-5 laporan">
-    <div class="bukan-cetak mb-3">
-        <h1 class="h3 fw-bold mb-1">Laporan Akademik</h1>
-        <p class="text-body-secondary mb-0">Rekap mata kuliah, dosen, dan mahasiswa dari data yang tersimpan saat ini.</p>
-    </div>
+<main class="halaman laporan">
+    <x-kepala judul="Laporan Akademik" class="bukan-cetak"
+              keterangan="Rekap mata kuliah, dosen, dan mahasiswa dari data yang tersimpan saat ini." />
 
     {{-- Kepala surat, hanya muncul di kertas --}}
     <div class="kop-cetak">
@@ -20,88 +18,89 @@
         <p class="mb-0">{{ config('kampus.alamat') }}</p>
     </div>
 
-    <div class="garis-kop mb-4"></div>
+    <div class="garis-kop kop-cetak mb-4"></div>
 
     @if (!$hasCourses)
-        <div class="bg-white border rounded-3 p-4 p-md-5">
-            <h2 class="h5 fw-bold">Belum ada yang bisa dilaporkan</h2>
-            <p class="text-body-secondary">Laporan dihitung dari mata kuliah, dosen pengampu, dan pesertanya. Buat mata kuliah pertama dulu.</p>
-            <a href="{{ route('admin.courses.create') }}" class="btn btn-primary fw-semibold">Tambah Mata Kuliah</a>
-        </div>
+        <x-kosong judul="Belum ada yang bisa dilaporkan" ikon="bi-bar-chart">
+            <p>Laporan dihitung dari mata kuliah, dosen pengampu, dan pesertanya. Buat mata kuliah pertama dulu.</p>
+            <a href="{{ route('admin.courses.create') }}" class="btn btn-primary">Tambah Mata Kuliah</a>
+        </x-kosong>
     @else
-        <section class="bukan-cetak mb-5" aria-labelledby="judul-tindak">
-            <h2 class="h5 fw-bold mb-3" id="judul-tindak">Perlu dilengkapi</h2>
-            @if ($followUps->isEmpty())
-                <p class="mb-0">Semua mata kuliah sudah punya dosen dan peserta, dan semua akun aktif sudah punya mata kuliah.</p>
-            @else
-                <ul class="tindak">
-                    @foreach ($followUps as [$jumlah, $teks, $tautan])
-                        <li><a href="{{ $tautan }}"><strong>{{ $jumlah }}</strong> <span>{{ $teks }}</span></a></li>
-                    @endforeach
-                </ul>
-            @endif
-        </section>
-
-        <nav class="tab-laporan bukan-cetak" aria-label="Jenis laporan">
-            @foreach ($types as $jenis => $nama)
-                <a href="{{ route('admin.reports.index', ['jenis' => $jenis] + $saringan) }}"
-                   @if ($jenis === $filter['jenis']) aria-current="page" @endif>{{ $nama }}</a>
-            @endforeach
-        </nav>
-
-        <form action="{{ route('admin.reports.index') }}" method="GET" class="saringan mb-4 bukan-cetak">
-            <input type="hidden" name="jenis" value="{{ $filter['jenis'] }}">
-            <div>
-                <label for="fakultas" class="form-label fw-semibold">Fakultas</label>
-                <select id="fakultas" name="fakultas" class="form-select">
-                    <option value="">Semua fakultas</option>
-                    @foreach ($faculties as $faculty)
-                        <option value="{{ $faculty->id }}" @selected($filter['fakultas']?->id === $faculty->id)>{{ $faculty->name }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div>
-                <label for="semester" class="form-label fw-semibold">Semester</label>
-                <select id="semester" name="semester" class="form-select">
-                    <option value="">Semua semester</option>
-                    @foreach (range(1, \App\Models\Course::MAX_SEMESTER) as $semester)
-                        <option value="{{ $semester }}" @selected($filter['semester'] === $semester)>Semester {{ $semester }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="d-flex gap-2">
-                <button type="submit" class="btn btn-outline-secondary btn-baris">Terapkan</button>
-                @if ($saringan)
-                    <a href="{{ route('admin.reports.index', ['jenis' => $filter['jenis']]) }}" class="btn btn-link btn-baris">Tampilkan semua</a>
+        <section class="panel bukan-cetak mb-3" aria-labelledby="judul-tindak">
+            <div class="panel-kepala"><h2 id="judul-tindak">Perlu dilengkapi</h2></div>
+            <div class="panel-isi">
+                @if ($followUps->isEmpty())
+                    <p class="lengkap"><i class="ubin bi bi-check-lg" aria-hidden="true"></i>Semua mata kuliah sudah punya dosen dan peserta, dan semua akun aktif sudah punya mata kuliah.</p>
+                @else
+                    <ul class="tindak">
+                        @foreach ($followUps as [$jumlah, $teks, $tautan])
+                            <li><a href="{{ $tautan }}"><strong>{{ $jumlah }}</strong> <span>{{ $teks }}</span></a></li>
+                        @endforeach
+                    </ul>
                 @endif
             </div>
-        </form>
+        </section>
 
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
-            <div>
-                <h2 class="h5 fw-bold mb-1">{{ $judul }}</h2>
-                <p class="text-body-secondary mb-0">
-                    {{ $filter['fakultas']->name ?? 'Semua fakultas' }}, {{ $filter['semester'] ? 'semester '.$filter['semester'] : 'semua semester' }}<span class="kop-cetak">.
-                    Dicetak {{ now('Asia/Jakarta')->locale('id')->translatedFormat('d F Y, H:i') }} WIB</span>
-                </p>
-            </div>
-            @if ($report['rows']->isNotEmpty())
-                <div class="d-flex flex-wrap gap-2 bukan-cetak">
-                    {{-- Dimunculkan oleh script di bawah karena mencetak butuh JavaScript --}}
-                    <button type="button" class="btn btn-light border btn-baris" id="cetak" hidden>Cetak</button>
-                    <a href="{{ route('admin.reports.export', ['jenis' => $filter['jenis']] + $saringan) }}"
-                       class="btn btn-primary btn-baris fw-semibold">Unduh untuk Excel</a>
+        <div class="panel">
+            <nav class="tab alat justify-content-start gap-2 bukan-cetak" aria-label="Jenis laporan">
+                @foreach ($types as $jenis => $nama)
+                    <a href="{{ route('admin.reports.index', ['jenis' => $jenis] + $saringan) }}"
+                       @if ($jenis === $filter['jenis']) aria-current="page" @endif>{{ $nama }}</a>
+                @endforeach
+            </nav>
+
+            <form action="{{ route('admin.reports.index') }}" method="GET" class="saringan bukan-cetak">
+                <input type="hidden" name="jenis" value="{{ $filter['jenis'] }}">
+                <div>
+                    <label for="fakultas" class="form-label">Fakultas</label>
+                    <select id="fakultas" name="fakultas" class="form-select">
+                        <option value="">Semua fakultas</option>
+                        @foreach ($faculties as $faculty)
+                            <option value="{{ $faculty->id }}" @selected($filter['fakultas']?->id === $faculty->id)>{{ $faculty->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
-            @endif
-        </div>
+                <div>
+                    <label for="semester" class="form-label">Semester</label>
+                    <select id="semester" name="semester" class="form-select">
+                        <option value="">Semua semester</option>
+                        @foreach (range(1, \App\Models\Course::MAX_SEMESTER) as $semester)
+                            <option value="{{ $semester }}" @selected($filter['semester'] === $semester)>Semester {{ $semester }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-polos btn-baris">Terapkan</button>
+                    @if ($saringan)
+                        <a href="{{ route('admin.reports.index', ['jenis' => $filter['jenis']]) }}" class="btn btn-link btn-baris">Tampilkan semua</a>
+                    @endif
+                </div>
+            </form>
 
-        @if ($report['rows']->isEmpty())
-            <div class="bg-white border rounded-3 p-4">
-                <p class="text-body-secondary mb-0">Tidak ada data untuk saringan ini. Pilih fakultas atau semester lain, atau tekan <strong>Tampilkan semua</strong>.</p>
+            <div class="panel-kepala flex-wrap pb-3">
+                <div>
+                    <h2 class="mb-1">{{ $judul }}</h2>
+                    <p class="text-body-secondary mb-0">
+                        {{ $filter['fakultas']->name ?? 'Semua fakultas' }}, {{ $filter['semester'] ? 'semester '.$filter['semester'] : 'semua semester' }}<span class="kop-cetak">.
+                        Dicetak {{ now('Asia/Jakarta')->locale('id')->translatedFormat('d F Y, H:i') }} WIB</span>
+                    </p>
+                </div>
+                @if ($report['rows']->isNotEmpty())
+                    <div class="d-flex flex-wrap gap-2 bukan-cetak">
+                        {{-- Dimunculkan oleh script di bawah karena mencetak butuh JavaScript --}}
+                        <button type="button" class="btn btn-polos btn-baris" id="cetak" hidden>Cetak</button>
+                        <a href="{{ route('admin.reports.export', ['jenis' => $filter['jenis']] + $saringan) }}"
+                           class="btn btn-primary text-white"><i class="bi bi-download" aria-hidden="true"></i>Unduh untuk Excel</a>
+                    </div>
+                @endif
             </div>
-        @else
-            <div class="bg-white border rounded-3 overflow-hidden">
-                <table class="table align-middle mb-0 tabel-laporan">
+
+            @if ($report['rows']->isEmpty())
+                <div class="panel-isi">
+                    <p class="text-body-secondary mb-0">Tidak ada data untuk saringan ini. Pilih fakultas atau semester lain, atau tekan <strong>Tampilkan semua</strong>.</p>
+                </div>
+            @else
+                <table class="table tabel tabel-laporan">
                     <thead>
                         <tr>
                             <th scope="col">{{ $report['name'] }}</th>
@@ -137,13 +136,13 @@
                         </tfoot>
                     @endif
                 </table>
-            </div>
-            @if ($report['total'])
-                <p class="small text-body-secondary mt-3 mb-0">
-                    Orang yang sama dihitung satu kali di baris Total, jadi angkanya bisa lebih kecil dari jumlah tiap baris.
-                </p>
+                @if ($report['total'])
+                    <p class="panel-isi small text-body-secondary pt-3 mb-0">
+                        Orang yang sama dihitung satu kali di baris Total, jadi angkanya bisa lebih kecil dari jumlah tiap baris.
+                    </p>
+                @endif
             @endif
-        @endif
+        </div>
     @endif
 </main>
 @endsection

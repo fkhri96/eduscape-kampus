@@ -12,6 +12,9 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    // Peran yang bisa dipilih di form dan validasi
+    public const ROLES = ['admin' => 'Admin', 'dosen' => 'Dosen', 'mahasiswa' => 'Mahasiswa'];
+
     protected $fillable = [
         'name',
         'email',

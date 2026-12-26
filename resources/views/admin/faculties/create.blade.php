@@ -3,16 +3,15 @@
 @section('title', 'Tambah Fakultas | EduSpace Campus')
 
 @section('isi')
-<main class="container py-4 py-lg-5" style="max-width: 720px;">
-    <h1 class="h3 fw-bold mb-3">Tambah Fakultas</h1>
-    <div class="garis-kop mb-4"></div>
+<main class="halaman halaman-sempit">
+    <x-kepala judul="Tambah Fakultas" keterangan="Setelah disimpan, kamu langsung bisa mengisi program studinya."
+              :kembali="route('admin.faculties.index')" labelKembali="Fakultas & Prodi" />
 
-    <form action="{{ route('admin.faculties.store') }}" method="POST" class="bg-white border rounded-3 p-4">
+    <form action="{{ route('admin.faculties.store') }}" method="POST" class="panel formulir">
         @include('admin.faculties._form')
-
-        <div class="d-flex flex-wrap gap-2">
-            <button type="submit" class="btn btn-primary fw-semibold">Simpan Fakultas</button>
-            <a href="{{ route('admin.faculties.index') }}" class="btn btn-light border btn-baris">Batal</a>
+        <div class="formulir-kaki">
+            <a href="{{ route('admin.faculties.index') }}" class="btn btn-polos btn-baris">Batal</a>
+            <button type="submit" class="btn btn-primary">Simpan Fakultas</button>
         </div>
     </form>
 </main>

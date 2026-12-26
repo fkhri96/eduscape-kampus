@@ -3,18 +3,19 @@
 @section('title', 'Edit Prodi | EduSpace Campus')
 
 @section('isi')
-<main class="container py-4 py-lg-5" style="max-width: 720px;">
-    <h1 class="h3 fw-bold mb-3">Edit Program Studi</h1>
-    <div class="garis-kop mb-4"></div>
+<main class="halaman halaman-sempit">
+    <x-kepala judul="Edit Program Studi" :keterangan="$studyProgram->degree . ' ' . $studyProgram->name"
+              :kembali="route('admin.faculties.show', $studyProgram->faculty_id)" labelKembali="Kembali ke fakultas" />
 
-    <form action="{{ route('admin.study-programs.update', $studyProgram) }}" method="POST" class="bg-white border rounded-3 p-4">
+    <form action="{{ route('admin.study-programs.update', $studyProgram) }}" method="POST" class="panel formulir">
         @method('PUT')
         @include('admin.study-programs._form')
-
-        <div class="d-flex flex-wrap gap-2">
-            <button type="submit" class="btn btn-primary fw-semibold">Simpan Perubahan</button>
-            <a href="{{ route('admin.faculties.show', $studyProgram->faculty_id) }}" class="btn btn-light border btn-baris">Batal</a>
+        <div class="formulir-kaki">
+            <a href="{{ route('admin.faculties.show', $studyProgram->faculty_id) }}" class="btn btn-polos btn-baris">Batal</a>
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
         </div>
     </form>
+
+    @include('admin.study-programs._hapus', ['penuh' => true, 'prodi' => $studyProgram])
 </main>
 @endsection

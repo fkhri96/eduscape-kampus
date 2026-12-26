@@ -3,18 +3,19 @@
 @section('title', 'Edit Mata Kuliah | EduSpace Campus')
 
 @section('isi')
-<main class="container py-4 py-lg-5" style="max-width: 720px;">
-    <h1 class="h3 fw-bold mb-3">Edit Mata Kuliah</h1>
-    <div class="garis-kop mb-4"></div>
+<main class="halaman halaman-sempit">
+    <x-kepala judul="Edit Mata Kuliah" :keterangan="$course->name"
+              :kembali="route('admin.courses.show', $course)" labelKembali="Detail mata kuliah" />
 
-    <form action="{{ route('admin.courses.update', $course) }}" method="POST" class="bg-white border rounded-3 p-4">
+    <form action="{{ route('admin.courses.update', $course) }}" method="POST" class="panel formulir">
         @method('PUT')
         @include('admin.courses._form')
-
-        <div class="d-flex flex-wrap gap-2">
-            <button type="submit" class="btn btn-primary fw-semibold">Simpan Perubahan</button>
-            <a href="{{ route('admin.courses.show', $course) }}" class="btn btn-light border btn-baris">Batal</a>
+        <div class="formulir-kaki">
+            <a href="{{ route('admin.courses.show', $course) }}" class="btn btn-polos btn-baris">Batal</a>
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
         </div>
     </form>
+
+    @include('admin.courses._hapus', ['penuh' => true])
 </main>
 @endsection

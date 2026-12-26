@@ -45,16 +45,28 @@ class DashboardController extends Controller
     private function admin(User $user)
     {
         $roles = User::selectRaw('role, count(*) as total')->groupBy('role')->pluck('total', 'role');
+        $courses = Course::count();
+        $complete = Course::whereNotNull('lecturer_id')->has('students')->count();
+        $empty = Course::whereNull('lecturer_id')->doesntHave('students')->count();
 
         return view('dashboard.admin', [
             'user' => $user,
             'summary' => [
-                ['Pengguna', $roles->sum(), $roles->get('dosen', 0) . ' dosen, ' . $roles->get('mahasiswa', 0) . ' mahasiswa', 'admin.users.index'],
-                ['Fakultas', Faculty::count(), StudyProgram::count() . ' program studi', 'admin.faculties.index'],
-                ['Mata kuliah', Course::count(), Course::sum('credits') . ' SKS', 'admin.courses.index'],
+                ['Pengguna', $roles->sum(), $roles->get('dosen', 0) . ' dosen, ' . $roles->get('mahasiswa', 0) . ' mahasiswa', 'admin.users.index', 'bi-people'],
+                ['Fakultas', Faculty::count(), 'di kampus ini', 'admin.faculties.index', 'bi-building'],
+                ['Program studi', StudyProgram::count(), 'di semua fakultas', 'admin.faculties.index', 'bi-mortarboard'],
+                ['Mata kuliah', $courses, 'total ' . Course::sum('credits') . ' SKS', 'admin.courses.index', 'bi-journal-text'],
             ],
             'followUps' => AcademicFollowUps::all(),
-            'latestCourses' => Course::with(['studyProgram', 'lecturer'])->latest()->latest('id')->take(5)->get(),
+            'courses' => $courses,
+            // Mata kuliah siap berjalan kalau sudah punya dosen dan peserta
+            'readiness' => [
+                ['Sudah ada dosen dan peserta', $complete, 'var(--grafik-hijau)'],
+                ['Baru ada salah satunya', $courses - $complete - $empty, 'var(--grafik-emas)'],
+                ['Belum ada keduanya', $empty, 'var(--grafik-kosong)'],
+            ],
+            'faculties' => Faculty::withCount('courses')->orderByDesc('courses_count')->orderBy('name')->take(5)->get(),
+            'latestCourses' => Course::with(['studyProgram', 'lecturer'])->latest()->latest('id')->take(4)->get(),
         ]);
     }
 }

@@ -3,31 +3,26 @@
 @section('title', $course->name . ' | EduSpace Campus')
 
 @section('isi')
-<main class="container py-4 py-lg-5">
-    <a href="{{ route('dosen.courses.index') }}" class="btn btn-light border btn-baris mb-4">Kembali ke Mata Kuliah Saya</a>
-
-    <h1 class="h3 fw-bold mb-1 text-break">{{ $course->name }}</h1>
-    <p class="text-body-secondary mb-3">Kode mata kuliah: <strong>{{ $course->code }}</strong></p>
-    <div class="garis-kop mb-4"></div>
+<main class="halaman">
+    <x-kepala :judul="$course->name" :keterangan="'Kode ' . $course->code"
+              :kembali="route('dosen.courses.index')" labelKembali="Mata Kuliah Saya" />
 
     @include('courses._info')
 
-    <h2 class="h5 fw-bold mb-3">Peserta</h2>
-    @if ($course->students->isEmpty())
-        <div class="bg-white border rounded-3 p-4">
-            <p class="text-body-secondary mb-0">Belum ada peserta. Admin yang menambahkan mahasiswa ke mata kuliah ini.</p>
-        </div>
-    @else
-        <ul class="daftar-orang bg-white border rounded-3">
-            @foreach ($course->students as $student)
-                <li>
-                    <div class="text-break">
-                        <span class="fw-semibold">{{ $student->name }}</span>
-                        <div class="small text-body-secondary">{{ $student->nim ?? $student->email }}</div>
-                    </div>
-                </li>
-            @endforeach
-        </ul>
-    @endif
+    <section class="panel" aria-labelledby="judul-peserta">
+        <div class="panel-kepala"><h2 id="judul-peserta">Peserta</h2></div>
+        @if ($course->students->isEmpty())
+            <p class="panel-isi text-body-secondary mb-0">Belum ada peserta. Admin yang menambahkan mahasiswa ke mata kuliah ini.</p>
+        @else
+            <ul class="panel-daftar">
+                @foreach ($course->students as $student)
+                    <li>
+                        <x-avatar :nama="$student->name" />
+                        <div class="teks">{{ $student->name }}<small>{{ $student->nim ?? $student->email }}</small></div>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
+    </section>
 </main>
 @endsection

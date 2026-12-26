@@ -3,24 +3,26 @@
 @section('title', 'Mata Kuliah Saya | EduSpace Campus')
 
 @section('isi')
-<main class="container py-4 py-lg-5">
-    <h1 class="h3 fw-bold mb-1">Mata Kuliah Saya</h1>
-    <p class="text-body-secondary mb-3">Mata kuliah yang kamu ampu. Buka salah satu untuk melihat pesertanya.</p>
-    <div class="garis-kop mb-4"></div>
+<main class="halaman">
+    <x-kepala judul="Mata Kuliah Saya" keterangan="Mata kuliah yang kamu ampu. Buka salah satu untuk melihat pesertanya." />
 
     @if ($courses->isEmpty())
-        <div class="bg-white border rounded-3 p-4 p-md-5">
-            <h2 class="h5 fw-bold">Belum ada mata kuliah</h2>
-            <p class="text-body-secondary mb-0">Admin belum menetapkan kamu sebagai pengampu. Hubungi admin kampus kalau seharusnya sudah ada.</p>
-        </div>
+        <x-kosong judul="Belum ada mata kuliah" ikon="bi-journal-text">
+            <p>Admin belum menetapkan kamu sebagai pengampu. Hubungi admin kampus kalau seharusnya sudah ada.</p>
+        </x-kosong>
     @else
-        <ul class="daftar-matkul">
+        <ul class="kisi-kartu">
             @foreach ($courses as $course)
-                <li>
-                    <h2><a href="{{ route('dosen.courses.show', $course) }}" class="stretched-link">{{ $course->name }}</a></h2>
-                    <p>{{ $course->code }}, {{ $course->studyProgram->degree }} {{ $course->studyProgram->name }}</p>
-                    <p>{{ $course->credits }} SKS, semester {{ $course->semester }}</p>
-                    <p class="kaki">{{ $course->students_count ? $course->students_count.' peserta' : 'Belum ada peserta' }}</p>
+                <li class="kartu">
+                    <div class="kartu-atas">
+                        <i class="ubin bi bi-journal-text" aria-hidden="true"></i>
+                        <div>
+                            <h2><a href="{{ route('dosen.courses.show', $course) }}" class="stretched-link">{{ $course->name }}</a></h2>
+                            <p>{{ $course->code }}, {{ $course->studyProgram->degree }} {{ $course->studyProgram->name }}</p>
+                            <p>{{ $course->credits }} SKS, semester {{ $course->semester }}</p>
+                        </div>
+                    </div>
+                    <div class="kartu-kaki">{{ $course->students_count ? $course->students_count.' peserta' : 'Belum ada peserta' }}</div>
                 </li>
             @endforeach
         </ul>

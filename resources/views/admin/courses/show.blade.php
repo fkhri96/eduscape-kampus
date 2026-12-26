@@ -3,91 +3,85 @@
 @section('title', $course->name . ' | EduSpace Campus')
 
 @section('isi')
-<main class="container py-4 py-lg-5">
-    <a href="{{ route('admin.courses.index') }}" class="btn btn-light border btn-baris mb-4">Kembali ke daftar mata kuliah</a>
-
-    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
-        <div class="text-break">
-            <h1 class="h3 fw-bold mb-1">{{ $course->name }}</h1>
-            <p class="text-body-secondary mb-0">Kode mata kuliah: <strong>{{ $course->code }}</strong></p>
-        </div>
-        <a href="{{ route('admin.courses.edit', $course) }}" class="btn btn-outline-secondary btn-baris">Edit Mata Kuliah</a>
-    </div>
-
-    <div class="garis-kop mb-4"></div>
+<main class="halaman">
+    <x-kepala :judul="$course->name" :keterangan="'Kode ' . $course->code"
+              :kembali="route('admin.courses.index')" labelKembali="Mata Kuliah">
+        <a href="{{ route('admin.courses.edit', $course) }}" class="btn btn-polos btn-baris"><i class="bi bi-pencil" aria-hidden="true"></i>Edit Mata Kuliah</a>
+    </x-kepala>
 
     @include('courses._info', ['tampilDosen' => true])
 
-    <div class="row g-4">
-        <section class="col-lg-7">
-            <h2 class="h5 fw-bold mb-3">Peserta</h2>
-            @if ($course->students->isEmpty())
-                <div class="bg-white border rounded-3 p-4">
-                    <p class="text-body-secondary mb-0">Belum ada peserta. Centang mahasiswa di daftar <strong>Tambah peserta</strong>, lalu simpan.</p>
+    <div class="row g-3">
+        <section class="col-xl-7" aria-labelledby="judul-peserta">
+            <div class="panel">
+                <div class="panel-kepala">
+                    <h2 id="judul-peserta">Peserta</h2>
+                    <span class="lencana">{{ $course->students->count() }} mahasiswa</span>
                 </div>
-            @else
-                <ul class="daftar-orang bg-white border rounded-3">
-                    @foreach ($course->students as $student)
-                        <li>
-                            <div class="text-break">
-                                <span class="fw-semibold">{{ $student->name }}</span>
-                                <div class="small text-body-secondary">{{ $student->nim ?? $student->email }}</div>
-                            </div>
-                            <form action="{{ route('admin.courses.students.destroy', [$course, $student]) }}" method="POST"
-                                  data-konfirmasi="{{ $student->name }} tidak lagi terdaftar di {{ $course->name }}. Akunnya tetap ada."
-                                  data-judul="Keluarkan peserta ini?" data-tombol="Ya, keluarkan" data-bahaya>
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-outline-danger btn-baris"
-                                        aria-label="Keluarkan {{ $student->name }}">Keluarkan</button>
-                            </form>
-                        </li>
-                    @endforeach
-                </ul>
-            @endif
+                @if ($course->students->isEmpty())
+                    <p class="panel-isi text-body-secondary mb-0">Belum ada peserta. Centang mahasiswa di daftar <strong>Tambah peserta</strong>, lalu simpan.</p>
+                @else
+                    <ul class="panel-daftar">
+                        @foreach ($course->students as $student)
+                            <li>
+                                <x-avatar :nama="$student->name" />
+                                <div class="teks">{{ $student->name }}<small>{{ $student->nim ?? $student->email }}</small></div>
+                                <form action="{{ route('admin.courses.students.destroy', [$course, $student]) }}" method="POST"
+                                      data-konfirmasi="{{ $student->name }} tidak lagi terdaftar di {{ $course->name }}. Akunnya tetap ada."
+                                      data-judul="Keluarkan peserta ini?" data-tombol="Ya, keluarkan" data-simbol="bi-person-dash" data-bahaya>
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="tombol-aksi tombol-hapus"
+                                            aria-label="Keluarkan {{ $student->name }}">Keluarkan</button>
+                                </form>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
         </section>
 
-        <section class="col-lg-5">
-            <h2 class="h5 fw-bold mb-3">Tambah peserta</h2>
-            @if ($available->isEmpty())
-                <div class="bg-white border rounded-3 p-4">
-                    <p class="text-body-secondary mb-0">
+        <section class="col-xl-5" aria-labelledby="judul-tambah">
+            <div class="panel">
+                <div class="panel-kepala"><h2 id="judul-tambah">Tambah peserta</h2></div>
+                @if ($available->isEmpty())
+                    <p class="panel-isi text-body-secondary mb-0">
                         {{ $course->students->isEmpty()
                             ? 'Belum ada akun mahasiswa yang aktif. Buat dulu di Manajemen Pengguna.'
                             : 'Semua mahasiswa aktif sudah menjadi peserta.' }}
                     </p>
-                </div>
-            @else
-                <form action="{{ route('admin.courses.students.store', $course) }}" method="POST" class="bg-white border rounded-3 p-3 p-md-4">
-                    @csrf
-                    @if ($errors->any())
-                        <div class="pesan pesan-gagal" role="alert">{{ $errors->first() }}</div>
-                    @endif
+                @else
+                    <form action="{{ route('admin.courses.students.store', $course) }}" method="POST" class="panel-isi">
+                        @csrf
+                        @if ($errors->any())
+                            <div class="pesan pesan-gagal" role="alert">{{ $errors->first() }}</div>
+                        @endif
 
-                    {{-- Dimunculkan oleh script di bawah, supaya tidak jadi kolom mati tanpa JavaScript --}}
-                    <div class="mb-3" id="kolom-cari" hidden>
-                        <label for="cari-mahasiswa" class="form-label fw-semibold">Cari mahasiswa</label>
-                        <input type="search" id="cari-mahasiswa" class="form-control" placeholder="Nama, NIM, atau email" autocomplete="off">
-                    </div>
-
-                    <fieldset>
-                        <legend class="visually-hidden">Pilih mahasiswa</legend>
-                        <div class="pilih-orang" id="pilihan">
-                            @foreach ($available as $student)
-                                <label>
-                                    <input type="checkbox" class="form-check-input" name="students[]" value="{{ $student->id }}"
-                                           @checked(in_array($student->id, old('students', [])))>
-                                    <span class="text-break">{{ $student->name }}
-                                        <small class="d-block text-body-secondary">{{ $student->nim ?? $student->email }}</small></span>
-                                </label>
-                            @endforeach
+                        {{-- Dimunculkan oleh script di bawah, supaya tidak jadi kolom mati tanpa JavaScript --}}
+                        <div class="mb-3" id="kolom-cari" hidden>
+                            <label for="cari-mahasiswa" class="form-label">Cari mahasiswa</label>
+                            <input type="search" id="cari-mahasiswa" class="form-control" placeholder="Nama, NIM, atau email" autocomplete="off">
                         </div>
-                        <p class="text-body-secondary small mb-0 mt-2" id="kosong" hidden>Tidak ada mahasiswa yang cocok.</p>
-                    </fieldset>
 
-                    <button type="submit" class="btn btn-primary fw-semibold w-100 mt-3">Tambahkan yang Dicentang</button>
-                </form>
-            @endif
+                        <fieldset>
+                            <legend class="visually-hidden">Pilih mahasiswa</legend>
+                            <div class="pilih-orang" id="pilihan">
+                                @foreach ($available as $student)
+                                    <label>
+                                        <input type="checkbox" class="form-check-input" name="students[]" value="{{ $student->id }}"
+                                               @checked(in_array($student->id, old('students', [])))>
+                                        <span class="text-break">{{ $student->name }}
+                                            <small class="d-block text-body-secondary">{{ $student->nim ?? $student->email }}</small></span>
+                                    </label>
+                                @endforeach
+                            </div>
+                            <p class="text-body-secondary small mb-0 mt-2" id="kosong" hidden>Tidak ada mahasiswa yang cocok.</p>
+                        </fieldset>
+
+                        <button type="submit" class="btn btn-primary w-100 mt-3">Tambahkan yang Dicentang</button>
+                    </form>
+                @endif
+            </div>
         </section>
     </div>
 </main>
