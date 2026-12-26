@@ -2,11 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\FacultyController;
 use App\Http\Controllers\Admin\StudyProgramController;
+use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 
 // ========================================
 // HALAMAN UTAMA
@@ -84,6 +86,17 @@ Route::middleware(['auth', 'role:admin'])
         Route::resource('study-programs', StudyProgramController::class)
             ->except(['index', 'show']);
 
+        // ---------------------------------
+        // Manajemen Mata Kuliah (Courses)
+        // ---------------------------------
+        Route::resource('courses', AdminCourseController::class);
+
+        Route::post('/courses/{course}/students', [AdminCourseController::class, 'addStudents'])
+            ->name('courses.students.store');
+
+        Route::delete('/courses/{course}/students/{student}', [AdminCourseController::class, 'removeStudent'])
+            ->name('courses.students.destroy');
+
     });
 
 // ========================================
@@ -93,7 +106,13 @@ Route::middleware(['auth', 'role:dosen'])
     ->prefix('dosen')
     ->name('dosen.')
     ->group(function () {
-        // Route dosen ditambahkan nanti.
+
+        Route::get('/mata-kuliah', [CourseController::class, 'taught'])
+            ->name('courses.index');
+
+        Route::get('/mata-kuliah/{course}', [CourseController::class, 'participants'])
+            ->name('courses.show');
+
     });
 
 // ========================================
@@ -103,5 +122,8 @@ Route::middleware(['auth', 'role:mahasiswa'])
     ->prefix('mahasiswa')
     ->name('mahasiswa.')
     ->group(function () {
-        // Route mahasiswa ditambahkan nanti.
+
+        Route::get('/mata-kuliah', [CourseController::class, 'enrolled'])
+            ->name('courses.index');
+
     });

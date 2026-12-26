@@ -51,7 +51,7 @@
                                        class="btn btn-outline-secondary btn-baris"
                                        aria-label="Edit {{ $faculty->name }}">Edit</a>
                                     <form action="{{ route('admin.faculties.destroy', $faculty) }}" method="POST"
-                                          data-konfirmasi="{{ $faculty->name }} akan dihapus permanen.{{ $faculty->study_programs_count ? ' '.$faculty->study_programs_count.' prodi di dalamnya ikut terhapus.' : '' }}"
+                                          data-konfirmasi="{{ $faculty->name }} akan dihapus permanen.{{ $faculty->study_programs_count ? ' '.$faculty->study_programs_count.' prodi'.($faculty->courses_count ? ' dan '.$faculty->courses_count.' mata kuliah' : '').' di dalamnya ikut terhapus.' : '' }}"
                                           data-judul="Hapus fakultas ini?" data-tombol="Ya, hapus" data-bahaya>
                                         @csrf
                                         @method('DELETE')

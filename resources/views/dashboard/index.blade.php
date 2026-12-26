@@ -9,16 +9,16 @@
         'admin' => ['Administrasi', [
             ['Manajemen Pengguna', 'bi-people', 'admin.users.index'],
             ['Fakultas & Prodi', 'bi-building', 'admin.faculties.index'],
-            ['Mata Kuliah', 'bi-journal-text', null],
+            ['Mata Kuliah', 'bi-journal-text', 'admin.courses.index'],
             ['Laporan Akademik', 'bi-bar-chart', null],
         ]],
         'dosen' => ['Akademik', [
-            ['Mata Kuliah Saya', 'bi-journal-text', null],
+            ['Mata Kuliah Saya', 'bi-journal-text', 'dosen.courses.index'],
             ['Tugas & Kuis', 'bi-pencil-square', null],
             ['Penilaian', 'bi-clipboard-check', null],
         ]],
         default => ['Pembelajaran', [
-            ['Mata Kuliah Saya', 'bi-journal-text', null],
+            ['Mata Kuliah Saya', 'bi-journal-text', 'mahasiswa.courses.index'],
             ['Materi Belajar', 'bi-file-earmark-text', null],
             ['Tugas & Kuis', 'bi-pencil-square', null],
             ['Nilai Saya', 'bi-award', null],
@@ -27,8 +27,11 @@
 
     // Halaman tujuan untuk fitur yang sudah jadi di daftar Akses Cepat
     $tujuanFitur = [
-        'Manajemen pengguna' => 'admin.users.index',
-        'Fakultas dan program studi' => 'admin.faculties.index',
+        'Manajemen pengguna' => ['admin.users.index', 'bi-people', 'Buka dan kelola datanya'],
+        'Fakultas dan program studi' => ['admin.faculties.index', 'bi-building', 'Buka dan kelola datanya'],
+        'Mata kuliah' => ['admin.courses.index', 'bi-journal-text', 'Buka dan kelola datanya'],
+        'Mata kuliah yang diampu' => ['dosen.courses.index', 'bi-journal-text', 'Lihat daftar dan pesertanya'],
+        'Mata kuliah saya' => ['mahasiswa.courses.index', 'bi-journal-text', 'Lihat daftar dan dosennya'],
     ];
 @endphp
 
@@ -85,14 +88,14 @@
 
         <h2 class="h4 fw-bold mb-3">Akses Cepat</h2>
         <ul class="akses">
-            @foreach ($dashboard['features'] as $index => $feature)
-                @php($rute = $tujuanFitur[$feature] ?? null)
+            @foreach ($dashboard['features'] as $feature)
+                @php([$rute, $ikon, $ajakan] = $tujuanFitur[$feature] ?? [null, null, null])
                 <li>
                     @if ($rute)
                         <a href="{{ route($rute) }}">
-                            <i class="bi {{ ['bi-people', 'bi-building'][$index] ?? 'bi-folder' }}" aria-hidden="true"></i>
+                            <i class="bi {{ $ikon }}" aria-hidden="true"></i>
                             <strong>{{ $feature }}</strong>
-                            <small>Buka dan kelola datanya</small>
+                            <small>{{ $ajakan }}</small>
                         </a>
                     @else
                         <div>

@@ -17,7 +17,7 @@ class DashboardController extends Controller
                 'features' => [
                     'Manajemen pengguna',
                     'Fakultas dan program studi',
-                    'Mata kuliah dan kelas',
+                    'Mata kuliah',
                     'Laporan pembelajaran',
                 ],
             ],

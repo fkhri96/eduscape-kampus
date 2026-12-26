@@ -58,7 +58,7 @@
                                        class="btn btn-outline-secondary btn-baris"
                                        aria-label="Edit {{ $prodi->name }}">Edit</a>
                                     <form action="{{ route('admin.study-programs.destroy', $prodi) }}" method="POST"
-                                          data-konfirmasi="{{ $prodi->degree }} {{ $prodi->name }} akan dihapus permanen."
+                                          data-konfirmasi="{{ $prodi->degree }} {{ $prodi->name }} akan dihapus permanen.{{ $prodi->courses_count ? ' '.$prodi->courses_count.' mata kuliah di dalamnya ikut terhapus.' : '' }}"
                                           data-judul="Hapus program studi ini?" data-tombol="Ya, hapus" data-bahaya>
                                         @csrf
                                         @method('DELETE')

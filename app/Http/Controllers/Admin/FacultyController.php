@@ -12,7 +12,7 @@ class FacultyController extends Controller
     // Menampilkan daftar fakultas beserta jumlah prodinya
     public function index()
     {
-        $faculties = Faculty::withCount('studyPrograms')->latest()->paginate(10);
+        $faculties = Faculty::withCount(['studyPrograms', 'courses'])->latest()->paginate(10);
 
         return view('admin.faculties.index', compact('faculties'));
     }
@@ -36,7 +36,7 @@ class FacultyController extends Controller
     // Menampilkan detail fakultas dan daftar prodinya
     public function show(Faculty $faculty)
     {
-        $faculty->load(['studyPrograms' => fn ($query) => $query->orderBy('degree')->orderBy('name')]);
+        $faculty->load(['studyPrograms' => fn ($query) => $query->withCount('courses')->orderBy('degree')->orderBy('name')]);
 
         return view('admin.faculties.show', compact('faculty'));
     }
